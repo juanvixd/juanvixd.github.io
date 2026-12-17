@@ -29,6 +29,7 @@
       --indigo-vintage: #312E81;
       --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.06);
       --shadow-md: 0 6px 18px rgba(28, 25, 23, 0.09);
+      --shadow-lg: 0 18px 46px rgba(28, 25, 23, 0.24);
       --radius: 4px;
     }
 
@@ -48,7 +49,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       line-height: 1.5;
       min-height: 100vh;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 64px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -89,6 +90,17 @@
       }
     }
 
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .reveal {
       animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -119,6 +131,47 @@
       padding-bottom: 8px;
       margin-bottom: 12px;
       font-weight: 600;
+    }
+
+    .masthead-top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: var(--paper-card);
+      border: 1px solid var(--ink);
+      padding: 4px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.14);
+    }
+
+    .ai-header-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .ai-sparkle {
+      color: var(--gold-bright);
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .ai-header-btn:hover .ai-sparkle {
+      color: #FFFFFF;
     }
 
     .masthead-main {
@@ -519,6 +572,13 @@
       margin-bottom: 10px;
       padding-bottom: 7px;
       border-bottom: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .calendar-box-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .calendar-box-title {
@@ -650,6 +710,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       margin: 11px 0 6px;
       padding-top: 9px;
       border-top: 1px solid var(--border-soft);
@@ -660,19 +721,70 @@
       color: var(--ink-muted);
     }
 
+    .calendar-hint {
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+
     .calendar-event-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 7px 0;
+      padding: 7px 6px;
       border-bottom: 1px dotted var(--border-soft);
       font-size: 0.83rem;
+      border-radius: 2px;
+      transition: background 0.16s ease, opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .calendar-event-item.is-clickable {
+      cursor: pointer;
+    }
+
+    .calendar-event-item.is-clickable:hover {
+      background: rgba(28, 25, 23, 0.055);
+    }
+
+    .calendar-event-item.dismissing {
+      opacity: 0;
+      transform: translateX(14px);
     }
 
     .calendar-event-item:last-child {
       border-bottom: none;
-      padding-bottom: 0;
+    }
+
+    .cal-event-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cal-check-circle {
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid var(--border);
+      background: var(--paper-card);
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      color: transparent;
+      transition: all 0.16s ease;
+    }
+
+    .calendar-event-item.is-clickable:hover .cal-check-circle {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
     }
 
     .event-title-wrap {
@@ -683,6 +795,11 @@
       font-weight: 600;
       color: var(--ink);
       display: block;
+    }
+
+    .calendar-event-item.is-clickable:hover .event-title {
+      text-decoration: line-through;
+      color: var(--ink-soft);
     }
 
     .event-date {
@@ -699,6 +816,7 @@
       border: 1px solid var(--border);
       white-space: nowrap;
       background: var(--paper-card);
+      flex-shrink: 0;
     }
 
     .event-tag.exam {
@@ -1015,9 +1133,10 @@
       flex-direction: column;
       background: var(--paper);
       border: 1px solid var(--border-soft);
-      text-decoration: none;
       color: inherit;
       overflow: hidden;
+      cursor: pointer;
+      text-align: left;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -1115,6 +1234,13 @@
       overflow: hidden;
     }
 
+    .news-read-cue {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
     .news-meta {
       margin-top: auto;
       font-size: 0.72rem;
@@ -1133,6 +1259,41 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       color: var(--ink-soft);
+    }
+
+    .news-more-wrap {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-more-news {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      padding: 10px 26px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-more-news:hover {
+      background: var(--ink);
+      color: var(--paper-card);
+      transform: translateY(-1px);
+    }
+
+    .news-count-note {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
     }
 
     /* ================= CIERRE EDITORIAL ================= */
@@ -1186,6 +1347,325 @@
       gap: 8px;
     }
 
+    /* ================= BOTÓN FLOTANTE IA ================= */
+    .ai-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--paper-card);
+      border: 2px solid var(--gold-bright);
+      padding: 11px 18px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .ai-fab:hover {
+      background: #2C2723;
+      transform: translateY(-2px);
+    }
+
+    /* ================= MODALES EDITORIALES (LECTOR + IA) ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(20, 18, 16, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--paper-card);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--paper);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .modal-header-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: var(--paper-card);
+    }
+
+    /* Lector de artículos */
+    .article-scroll {
+      overflow-y: auto;
+      padding: 24px 28px 32px;
+      flex: 1;
+    }
+
+    .article-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .article-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .article-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .article-hero-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .article-status-bar {
+      background: var(--paper-muted);
+      border-left: 3px solid var(--gold);
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .article-content {
+      font-size: 1.02rem;
+      line-height: 1.76;
+      color: var(--ink);
+    }
+
+    .article-content p {
+      margin-bottom: 14px;
+    }
+
+    .article-content h2,
+    .article-content h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.24rem;
+      margin: 20px 0 10px;
+      color: var(--ink);
+    }
+
+    .article-content blockquote {
+      border-left: 3px solid var(--border);
+      padding-left: 14px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin: 16px 0;
+    }
+
+    .article-footer-bar {
+      padding: 12px 20px;
+      background: var(--paper);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Chat IA */
+    .ai-panel {
+      max-width: 760px;
+      height: 84vh;
+    }
+
+    .ai-settings-drawer {
+      display: none;
+      background: var(--paper-muted);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 20px;
+      font-size: 0.8rem;
+    }
+
+    .ai-settings-drawer.open {
+      display: block;
+    }
+
+    .ai-key-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--paper-card);
+    }
+
+    .ai-msg {
+      max-width: 88%;
+      padding: 11px 14px;
+      font-size: 0.91rem;
+      line-height: 1.58;
+      border: 1px solid var(--border-soft);
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--ink);
+      color: var(--paper-card);
+      border-color: var(--ink);
+    }
+
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .ai-msg-meta {
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      margin-bottom: 4px;
+      opacity: 0.72;
+    }
+
+    .ai-msg code {
+      background: rgba(28, 25, 23, 0.08);
+      padding: 1px 4px;
+      font-size: 0.84em;
+    }
+
+    .ai-msg ul {
+      margin: 6px 0 6px 18px;
+    }
+
+    .ai-msg a {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .ai-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 20px;
+      background: var(--paper);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .ai-chip {
+      background: var(--paper-card);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-soft);
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ai-chip:hover {
+      border-color: var(--border);
+      color: var(--ink);
+      background: var(--gold-bg);
+    }
+
+    .ai-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--paper);
+      border-top: 2px solid var(--border);
+    }
+
+    .ai-input {
+      flex: 1;
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .ai-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(229, 178, 44, 0.25);
+    }
+
     /* ================= RESPONSIVE CHROMEBOOK & MÓVIL ================= */
     @media (max-width: 1024px) {
       .masthead-main {
@@ -1209,7 +1689,7 @@
 
     @media (max-width: 640px) {
       body {
-        padding: 12px 10px 36px;
+        padding: 12px 10px 68px;
       }
       .section-card {
         padding: 16px 14px;
@@ -1236,6 +1716,14 @@
       .colophon {
         justify-content: center;
       }
+      .article-scroll {
+        padding: 18px 16px 24px;
+      }
+      .ai-fab {
+        right: 14px;
+        bottom: 14px;
+        padding: 10px 14px;
+      }
     }
   </style>
 </head>
@@ -1247,7 +1735,12 @@
       <div class="masthead-top-bar">
         <span>Madrid, España · Edición Escolar</span>
         <span id="edition-number">Edición Diaria</span>
-        <span>juanvixd.github.io</span>
+        <div class="masthead-top-right">
+          <span>juanvixd.github.io</span>
+          <button type="button" id="open-ai-header-btn" class="ai-header-btn" aria-label="Abrir asistente de IA">
+            <span class="ai-sparkle">✦</span> IA
+          </button>
+        </div>
       </div>
 
       <div class="masthead-main">
@@ -1259,7 +1752,7 @@
 
         <div>
           <h1 class="masthead-title">The Madrid Student Chronicle</h1>
-          <p class="masthead-subtitle">Horario inteligente, actualidad, Real Madrid, gaming y agenda diaria</p>
+          <p class="masthead-subtitle">Horario inteligente, actualidad, Real Madrid, gaming, IA y agenda diaria</p>
         </div>
 
         <div class="ear-box right">
@@ -1325,7 +1818,10 @@
         <div class="calendar-box">
           <div class="calendar-box-header">
             <span class="calendar-box-title">📌 Mi Calendario &amp; Próximos Exámenes</span>
-            <button type="button" id="refresh-calendar-btn" class="btn-mini">Sincronizar</button>
+            <div class="calendar-box-actions">
+              <button type="button" id="restore-cal-btn" class="btn-mini" style="display:none;" title="Volver a mostrar eventos quitados">↺ Restaurar</button>
+              <button type="button" id="refresh-calendar-btn" class="btn-mini">Sincronizar</button>
+            </div>
           </div>
 
           <div class="mini-cal-nav">
@@ -1390,7 +1886,7 @@
     <section class="section-card news-section reveal reveal-delay-3" aria-label="Noticias en Directo">
       <div class="section-header">
         <div>
-          <span class="section-kicker">Sección II · Teletipo, deporte y cultura geek</span>
+          <span class="section-kicker">Sección II · Teletipo, deporte y cultura geek (haz clic para leer aquí)</span>
           <h2 class="section-title">Noticias en Directo, Real Madrid &amp; Gaming</h2>
         </div>
         <span class="live-pill"><span class="live-dot">●</span> EN DIRECTO</span>
@@ -1412,6 +1908,11 @@
       <div id="news-grid" class="news-grid">
         <div class="news-loading">Descargando teletipos de última hora...</div>
       </div>
+
+      <div id="news-more-wrap" class="news-more-wrap" style="display:none;">
+        <button type="button" id="more-news-btn" class="btn-more-news">+ Más Noticias</button>
+        <span id="news-count-note" class="news-count-note"></span>
+      </div>
     </section>
 
     <!-- ================= CIERRE EDITORIAL ================= -->
@@ -1427,6 +1928,92 @@
       </div>
     </footer>
 
+  </div>
+
+  <!-- ================= BOTÓN FLOTANTE IA ================= -->
+  <button type="button" id="open-ai-fab" class="ai-fab" aria-label="Abrir asistente IA">
+    <span class="ai-sparkle">✦</span> IA
+  </button>
+
+  <!-- ================= MODAL LECTOR DE ARTÍCULOS ================= -->
+  <div id="article-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span class="modal-header-title">📰 Modo Lectura · The Madrid Student Chronicle</span>
+        <div class="modal-header-actions">
+          <a id="article-original-top" class="btn-mini" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Web original ↗</a>
+          <button type="button" id="close-article-btn" class="modal-close" aria-label="Cerrar artículo">×</button>
+        </div>
+      </div>
+
+      <div class="article-scroll">
+        <article class="article-inner">
+          <div class="article-kicker-row">
+            <span id="article-modal-source">Fuente</span>
+            <span id="article-modal-date">Fecha</span>
+          </div>
+          <h2 id="article-modal-title" class="article-title"></h2>
+          <img id="article-modal-img" class="article-hero-img" alt="" style="display:none;" />
+          <div id="article-status-bar" class="article-status-bar" style="display:none;"></div>
+          <div id="article-modal-body" class="article-content"></div>
+        </article>
+      </div>
+
+      <div class="article-footer-bar">
+        <span style="font-size:0.74rem;color:var(--ink-muted);">Lectura integrada sin salir de tu periódico</span>
+        <a id="article-original-bottom" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Abrir artículo original ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL ASISTENTE IA ================= -->
+  <div id="ai-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="modal-panel ai-panel">
+      <div class="modal-header">
+        <div>
+          <span id="ai-modal-title" class="modal-header-title">✦ Redacción IA · Asistente de Información y Estudio</span>
+          <div id="ai-engine-status" style="font-size:0.7rem;color:var(--ink-muted);">Modo gratuito automático listo</div>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" id="ai-settings-toggle" class="btn-mini" title="Configurar clave opcional de Gemini">⚙️ Clave</button>
+          <button type="button" id="ai-clear-btn" class="btn-mini">Limpiar</button>
+          <button type="button" id="close-ai-btn" class="modal-close" aria-label="Cerrar IA">×</button>
+        </div>
+      </div>
+
+      <!-- Ajustes opcionales de API key local (nunca se sube a GitHub) -->
+      <div id="ai-settings-drawer" class="ai-settings-drawer">
+        <div>
+          <strong>Modo opcional con tu clave gratuita de Google Gemini:</strong> Funciona ya sin configurar nada, pero si el filtro del colegio bloqueara el servidor gratuito, puedes pegar aquí tu clave de <code>aistudio.google.com</code> (se guarda <strong>solo en tu Chromebook</strong>, nunca en GitHub).
+        </div>
+        <div class="ai-key-row">
+          <input type="password" id="ai-gemini-key-input" class="todo-input" placeholder="Pega aquí tu Gemini API Key (AIza...) o déjalo vacío" />
+          <button type="button" id="ai-save-key-btn" class="btn-primary">Guardar</button>
+          <button type="button" id="ai-remove-key-btn" class="btn-mini">Quitar</button>
+        </div>
+      </div>
+
+      <div id="ai-messages" class="ai-messages"></div>
+
+      <div class="ai-chips">
+        <button type="button" class="ai-chip" data-prompt="Explícame de forma sencilla las leyes de Newton con ejemplos">⚡ Leyes de Newton</button>
+        <button type="button" class="ai-chip" data-prompt="Hazme un resumen rápido de la Edad Media para estudiar">🏰 Resumen Historia</button>
+        <button type="button" class="ai-chip" data-prompt="Dame 5 trucos para mejorar en inglés y pronunciación">🇬🇧 Trucos Inglés</button>
+        <button type="button" class="ai-chip" data-prompt="Explícame cómo funciona una CPU de ordenador paso a paso">💻 ¿Cómo funciona una CPU?</button>
+      </div>
+
+      <form id="ai-form" class="ai-form">
+        <input
+          type="text"
+          id="ai-input"
+          class="ai-input"
+          placeholder="Pregúntame cualquier duda, tema de clase, resumen o curiosidad..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="ai-send-btn" class="btn-primary">Enviar</button>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -1457,6 +2044,22 @@
     function getDayOfYear(date) {
       const start = new Date(date.getFullYear(), 0, 0);
       return Math.floor((date - start) / (1000 * 60 * 60 * 24));
+    }
+
+    function stripHtmlToText(html) {
+      const div = document.createElement("div");
+      div.innerHTML = html || "";
+      return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     /* =========================================================================
@@ -1741,35 +2344,47 @@
     setInterval(renderSchedule, 15000);
 
     /* =========================================================================
-       4. SECCIÓN 2 — NOTICIAS EN DIRECTO (REAL MADRID + ACTUALIDAD + GAMING & TECH)
+       4. SECCIÓN 2 — NOTICIAS EN DIRECTO + LECTOR DE ARTÍCULOS + MÁS NOTICIAS
        ========================================================================= */
     const newsGridEl = document.getElementById("news-grid");
     const newsTimestampEl = document.getElementById("news-timestamp");
     const newsTabBtns = document.querySelectorAll(".news-tab");
     const refreshNewsBtn = document.getElementById("refresh-news-btn");
+    const newsMoreWrapEl = document.getElementById("news-more-wrap");
+    const moreNewsBtn = document.getElementById("more-news-btn");
+    const newsCountNoteEl = document.getElementById("news-count-note");
 
     let activeNewsFilter = "all";
+    let visibleNewsCount = 6;
     let cachedNews = { rm: [], top: [], gaming: [] };
 
     const NEWS_SOURCES = {
       rm: {
-        primary: "https://e00-marca.uecdn.es/rss/futbol/real-madrid.xml",
-        backup: "https://news.google.com/rss/search?q=Real+Madrid&hl=es&gl=ES&ceid=ES:es",
+        feeds: [
+          "https://e00-marca.uecdn.es/rss/futbol/real-madrid.xml",
+          "https://news.google.com/rss/search?q=Real+Madrid&hl=es&gl=ES&ceid=ES:es"
+        ],
         label: "Real Madrid"
       },
       top: {
-        primary: "https://www.20minutos.es/rss/",
-        backup: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+        feeds: [
+          "https://www.20minutos.es/rss/",
+          "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"
+        ],
         label: "Actualidad"
       },
       gaming: {
-        primary: "https://www.vidaextra.com/index.xml",
-        backup: "https://vandal.elespanol.com/xml.cgi",
+        feeds: [
+          "https://www.vidaextra.com/index.xml",
+          "https://vandal.elespanol.com/xml.cgi"
+        ],
         label: "Videojuegos"
       },
       tech: {
-        primary: "https://www.xataka.com/index.xml",
-        backup: "https://news.google.com/rss/search?q=videojuegos+OR+tecnologia+OR+gadgets&hl=es&gl=ES&ceid=ES:es",
+        feeds: [
+          "https://www.xataka.com/index.xml",
+          "https://www.genbeta.com/index.xml"
+        ],
         label: "Tech & Gadgets"
       }
     };
@@ -1791,15 +2406,25 @@
       return date.toLocaleDateString("es-ES", { day: "numeric", month: "short" });
     }
 
+    function dedupeNews(items) {
+      const seen = new Set();
+      return items.filter((it) => {
+        const key = (it.title || "").toLowerCase().trim().slice(0, 65);
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
     async function fetchRssItems(rssUrl, categoryKey) {
-      // Intento 1: rss2json
+      // Intento 1: rss2json (rápido y limpio)
       try {
         const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-        const res = await fetch(apiUrl);
+        const res = await fetchWithTimeout(apiUrl, {}, 8000);
         if (res.ok) {
           const data = await res.json();
           if (data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
-            return data.items.slice(0, 6).map((item) => {
+            return data.items.slice(0, 15).map((item) => {
               const enclosureImg =
                 item.enclosure && item.enclosure.link && /\.(jpg|jpeg|png|webp)/i.test(item.enclosure.link)
                   ? item.enclosure.link
@@ -1810,11 +2435,13 @@
                 extractImageFromHtml(item.description) ||
                 extractImageFromHtml(item.content) ||
                 "";
+              const rawSummary = item.content || item.description || "";
               return {
                 title: item.title || "Titular sin texto",
                 link: item.link || "#",
                 pubDate: item.pubDate || "",
                 image: img,
+                summary: stripHtmlToText(rawSummary),
                 source: data.feed && data.feed.title ? data.feed.title.split(" - ")[0].slice(0, 26) : NEWS_SOURCES[categoryKey].label,
                 category: categoryKey
               };
@@ -1823,31 +2450,33 @@
         }
       } catch (_) {}
 
-      // Intento 2: AllOrigins + XML Parser nativo
+      // Intento 2: AllOrigins + XML Parser nativo (devuelve hasta 20 artículos)
       try {
         const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
-        const res = await fetch(proxyUrl);
+        const res = await fetchWithTimeout(proxyUrl, {}, 9000);
         if (!res.ok) return [];
         const xmlText = await res.text();
         const doc = new DOMParser().parseFromString(xmlText, "text/xml");
-        const nodes = Array.from(doc.querySelectorAll("item")).slice(0, 6);
+        const nodes = Array.from(doc.querySelectorAll("item")).slice(0, 20);
 
         return nodes.map((node) => {
           const title = node.querySelector("title")?.textContent?.trim() || "Titular";
           const link = node.querySelector("link")?.textContent?.trim() || "#";
           const pubDate = node.querySelector("pubDate")?.textContent?.trim() || "";
           const desc = node.querySelector("description")?.textContent || "";
+          const encoded = node.getElementsByTagName("content:encoded")[0]?.textContent || "";
 
           const mediaContent = node.getElementsByTagName("media:content")[0]?.getAttribute("url") || "";
           const mediaThumb = node.getElementsByTagName("media:thumbnail")[0]?.getAttribute("url") || "";
           const enclosure = node.querySelector("enclosure")?.getAttribute("url") || "";
-          const img = mediaContent || mediaThumb || enclosure || extractImageFromHtml(desc) || "";
+          const img = mediaContent || mediaThumb || enclosure || extractImageFromHtml(encoded) || extractImageFromHtml(desc) || "";
 
           return {
             title,
             link,
             pubDate,
             image: img,
+            summary: stripHtmlToText(encoded || desc),
             source: NEWS_SOURCES[categoryKey].label,
             category: categoryKey
           };
@@ -1857,30 +2486,38 @@
       }
     }
 
+    async function fetchCategoryFeeds(categoryKey) {
+      const results = await Promise.all(
+        NEWS_SOURCES[categoryKey].feeds.map((url) => fetchRssItems(url, categoryKey))
+      );
+      return dedupeNews(results.flat());
+    }
+
     async function loadAllNews() {
       newsGridEl.innerHTML = `<div class="news-loading">Cargando última hora de Real Madrid, actualidad y Gaming &amp; Tech...</div>`;
+      newsMoreWrapEl.style.display = "none";
 
-      const [rmPrimary, topPrimary, gamingPrimary, techPrimary] = await Promise.all([
-        fetchRssItems(NEWS_SOURCES.rm.primary, "rm"),
-        fetchRssItems(NEWS_SOURCES.top.primary, "top"),
-        fetchRssItems(NEWS_SOURCES.gaming.primary, "gaming"),
-        fetchRssItems(NEWS_SOURCES.tech.primary, "tech")
+      const [rmItems, topItems, gamingItems, techItems] = await Promise.all([
+        fetchCategoryFeeds("rm"),
+        fetchCategoryFeeds("top"),
+        fetchCategoryFeeds("gaming"),
+        fetchCategoryFeeds("tech")
       ]);
 
-      const rmItems = rmPrimary.length ? rmPrimary : await fetchRssItems(NEWS_SOURCES.rm.backup, "rm");
-      const topItems = topPrimary.length ? topPrimary : await fetchRssItems(NEWS_SOURCES.top.backup, "top");
-      const gamingItems = gamingPrimary.length ? gamingPrimary : await fetchRssItems(NEWS_SOURCES.gaming.backup, "gaming");
-      const techItems = techPrimary.length ? techPrimary : await fetchRssItems(NEWS_SOURCES.tech.backup, "tech");
-
-      // Mezclar 3 de Videojuegos + 3 de Tech & Gadgets para la pestaña Gaming & Tech
+      // Intercalar Videojuegos + Tech & Gadgets para Gaming & Tech
       const combinedGeek = [];
       const maxGeek = Math.max(gamingItems.length, techItems.length);
-      for (let i = 0; i < maxGeek && combinedGeek.length < 6; i++) {
+      for (let i = 0; i < maxGeek; i++) {
         if (gamingItems[i]) combinedGeek.push(gamingItems[i]);
-        if (techItems[i] && combinedGeek.length < 6) combinedGeek.push(techItems[i]);
+        if (techItems[i]) combinedGeek.push(techItems[i]);
       }
 
-      cachedNews = { rm: rmItems, top: topItems, gaming: combinedGeek };
+      cachedNews = {
+        rm: rmItems,
+        top: topItems,
+        gaming: dedupeNews(combinedGeek)
+      };
+
       renderNews();
 
       const now = new Date();
@@ -1889,24 +2526,24 @@
       newsTimestampEl.textContent = `Actualizado a las ${hh}:${mm}`;
     }
 
-    function renderNews() {
-      let itemsToShow = [];
-      if (activeNewsFilter === "rm") {
-        itemsToShow = cachedNews.rm.slice(0, 6);
-      } else if (activeNewsFilter === "top") {
-        itemsToShow = cachedNews.top.slice(0, 6);
-      } else if (activeNewsFilter === "gaming") {
-        itemsToShow = cachedNews.gaming.slice(0, 6);
-      } else {
-        // Portada mixta: mantiene Real Madrid y Actualidad Top
-        const rmSlice = cachedNews.rm.slice(0, 3);
-        const topSlice = cachedNews.top.slice(0, 3);
-        const maxLen = Math.max(rmSlice.length, topSlice.length);
-        for (let i = 0; i < maxLen; i++) {
-          if (rmSlice[i]) itemsToShow.push(rmSlice[i]);
-          if (topSlice[i]) itemsToShow.push(topSlice[i]);
-        }
+    function getFullListForActiveTab() {
+      if (activeNewsFilter === "rm") return cachedNews.rm;
+      if (activeNewsFilter === "top") return cachedNews.top;
+      if (activeNewsFilter === "gaming") return cachedNews.gaming;
+
+      // Portada mixta: intercala Real Madrid + Actualidad Top
+      const mixed = [];
+      const maxLen = Math.max(cachedNews.rm.length, cachedNews.top.length);
+      for (let i = 0; i < maxLen; i++) {
+        if (cachedNews.rm[i]) mixed.push(cachedNews.rm[i]);
+        if (cachedNews.top[i]) mixed.push(cachedNews.top[i]);
       }
+      return mixed;
+    }
+
+    function renderNews() {
+      const fullList = getFullListForActiveTab();
+      const itemsToShow = fullList.slice(0, visibleNewsCount);
 
       if (!itemsToShow.length) {
         newsGridEl.innerHTML = `
@@ -1915,17 +2552,17 @@
             Pulsa <strong>Actualizar</strong> para reintentar.
           </div>
         `;
+        newsMoreWrapEl.style.display = "none";
         return;
       }
 
       newsGridEl.innerHTML = "";
 
       itemsToShow.forEach((item) => {
-        const card = document.createElement("a");
+        const card = document.createElement("article");
         card.className = "news-card";
-        card.href = item.link;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
 
         let badgeClass = "";
         let badgeText = "🗞️ Actualidad";
@@ -1945,46 +2582,268 @@
           fallbackLabel = "TECNOLOGÍA";
         }
 
-        const mediaHtml = item.image
-          ? `<img class="news-thumb" src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'news-thumb-fallback\\'>${fallbackLabel}</div>'" />`
-          : `<div class="news-thumb-fallback">${fallbackLabel}</div>`;
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "news-thumb-wrap";
 
-        card.innerHTML = `
-          <div class="news-thumb-wrap">
-            ${mediaHtml}
-            <span class="news-category-badge ${badgeClass}">${badgeText}</span>
-          </div>
-          <div class="news-body">
-            <h3 class="news-headline">${escapeHtml(item.title)}</h3>
-            <div class="news-meta">
-              <span>${escapeHtml(item.source)}</span>
-              <span>${formatRelativeTime(item.pubDate)}</span>
-            </div>
+        if (item.image) {
+          const img = document.createElement("img");
+          img.className = "news-thumb";
+          img.src = item.image;
+          img.alt = "";
+          img.loading = "lazy";
+          img.addEventListener("error", () => {
+            const fb = document.createElement("div");
+            fb.className = "news-thumb-fallback";
+            fb.textContent = fallbackLabel;
+            img.replaceWith(fb);
+          });
+          thumbWrap.appendChild(img);
+        } else {
+          const fb = document.createElement("div");
+          fb.className = "news-thumb-fallback";
+          fb.textContent = fallbackLabel;
+          thumbWrap.appendChild(fb);
+        }
+
+        const badge = document.createElement("span");
+        badge.className = `news-category-badge ${badgeClass}`;
+        badge.textContent = badgeText;
+        thumbWrap.appendChild(badge);
+
+        const body = document.createElement("div");
+        body.className = "news-body";
+        body.innerHTML = `
+          <h3 class="news-headline">${escapeHtml(item.title)}</h3>
+          <div class="news-read-cue">Leer artículo aquí →</div>
+          <div class="news-meta">
+            <span>${escapeHtml(item.source)}</span>
+            <span>${formatRelativeTime(item.pubDate)}</span>
           </div>
         `;
 
+        card.appendChild(thumbWrap);
+        card.appendChild(body);
+
+        const openHandler = () => openArticleReader(item);
+        card.addEventListener("click", openHandler);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+
         newsGridEl.appendChild(card);
       });
+
+      // Botón + MÁS NOTICIAS
+      if (fullList.length > visibleNewsCount) {
+        newsMoreWrapEl.style.display = "flex";
+        newsCountNoteEl.textContent = `Mostrando ${itemsToShow.length} de ${fullList.length} noticias cargadas`;
+      } else if (fullList.length > 6) {
+        newsMoreWrapEl.style.display = "flex";
+        moreNewsBtn.style.display = "none";
+        newsCountNoteEl.textContent = `Has llegado al final (${fullList.length} noticias mostradas)`;
+      } else {
+        newsMoreWrapEl.style.display = "none";
+      }
+
+      if (fullList.length > visibleNewsCount) {
+        moreNewsBtn.style.display = "inline-block";
+      }
     }
+
+    moreNewsBtn.addEventListener("click", () => {
+      visibleNewsCount += 6;
+      renderNews();
+    });
 
     newsTabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeNewsFilter = btn.dataset.newsFilter;
+        visibleNewsCount = 6;
         newsTabBtns.forEach((b) => b.classList.toggle("active", b === btn));
         renderNews();
       });
     });
 
-    refreshNewsBtn.addEventListener("click", loadAllNews);
+    refreshNewsBtn.addEventListener("click", () => {
+      visibleNewsCount = 6;
+      loadAllNews();
+    });
 
     loadAllNews();
     setInterval(loadAllNews, 15 * 60 * 1000);
 
+    /* ================= LECTOR DE ARTÍCULOS COMPLETO DENTRO DE LA WEB ================= */
+    const articleModalEl = document.getElementById("article-modal");
+    const closeArticleBtn = document.getElementById("close-article-btn");
+    const articleTitleEl = document.getElementById("article-modal-title");
+    const articleSourceEl = document.getElementById("article-modal-source");
+    const articleDateEl = document.getElementById("article-modal-date");
+    const articleImgEl = document.getElementById("article-modal-img");
+    const articleStatusBarEl = document.getElementById("article-status-bar");
+    const articleBodyEl = document.getElementById("article-modal-body");
+    const articleOrigTopEl = document.getElementById("article-original-top");
+    const articleOrigBottomEl = document.getElementById("article-original-bottom");
+
+    let currentArticleRequestId = 0;
+
+    function openModal(el) {
+      el.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(el) {
+      el.classList.remove("open");
+      if (!articleModalEl.classList.contains("open") && !aiModalEl.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function extractArticleFromHtml(htmlText) {
+      const doc = new DOMParser().parseFromString(htmlText, "text/html");
+      const ogImage = doc.querySelector('meta[property="og:image"]')?.getAttribute("content") || "";
+
+      // 1) Intentar leer JSON-LD articleBody (suele tener el texto más limpio y entero)
+      const jsonLdScripts = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
+      for (const s of jsonLdScripts) {
+        try {
+          const parsed = JSON.parse(s.textContent || "");
+          const list = Array.isArray(parsed) ? parsed : (parsed["@graph"] ? parsed["@graph"] : [parsed]);
+          for (const node of list) {
+            if (node && typeof node.articleBody === "string" && node.articleBody.trim().length > 260) {
+              const rawParagraphs = node.articleBody
+                .replace(/\r/g, "")
+                .split(/\n+/)
+                .map((p) => p.trim())
+                .filter((p) => p.length > 30);
+
+              if (rawParagraphs.length >= 2) {
+                return { paragraphs: rawParagraphs.map((t) => ({ tag: "p", text: t })), image: ogImage };
+              }
+              // Si viene en un solo bloque largo, dividir por frases de forma natural
+              const sentences = node.articleBody.match(/[^.!?]+[.!?]+/g) || [node.articleBody];
+              const grouped = [];
+              for (let i = 0; i < sentences.length; i += 3) {
+                grouped.push({ tag: "p", text: sentences.slice(i, i + 3).join(" ").trim() });
+              }
+              return { paragraphs: grouped, image: ogImage };
+            }
+          }
+        } catch (_) {}
+      }
+
+      // 2) Si no hay JSON-LD, limpiar y extraer párrafos del contenedor principal
+      doc.querySelectorAll(
+        "script, style, noscript, nav, header, footer, aside, form, iframe, svg, button, .related, .comments, .cookie, [class*='cookie'], [class*='newsletter'], [class*='promo'], [class*='advert'], [class*='banner']"
+      ).forEach((el) => el.remove());
+
+      const root =
+        doc.querySelector('[itemprop="articleBody"]') ||
+        doc.querySelector("article") ||
+        doc.querySelector("main") ||
+        doc.body;
+
+      const blocks = [];
+      const seen = new Set();
+      const noisePattern = /cookies|política de privacidad|suscríbete|inicia sesión|regístrate|todos los derechos reservados|publicidad|aceptar todas/i;
+
+      root.querySelectorAll("p, h2, h3, blockquote").forEach((el) => {
+        const text = (el.textContent || "").replace(/\s+/g, " ").trim();
+        const tag = el.tagName.toLowerCase();
+        const minLen = tag === "p" ? 45 : 18;
+        if (text.length < minLen || noisePattern.test(text)) return;
+        const key = text.slice(0, 60);
+        if (seen.has(key)) return;
+        seen.add(key);
+        blocks.push({ tag, text });
+      });
+
+      return { paragraphs: blocks.slice(0, 45), image: ogImage };
+    }
+
+    async function fetchFullArticleContent(url) {
+      const proxies = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+      ];
+
+      for (const proxyUrl of proxies) {
+        try {
+          const res = await fetchWithTimeout(proxyUrl, {}, 9500);
+          if (!res.ok) continue;
+          const html = await res.text();
+          if (!html || html.length < 400) continue;
+          const extracted = extractArticleFromHtml(html);
+          if (extracted.paragraphs.length >= 2) return extracted;
+        } catch (_) {}
+      }
+
+      return null;
+    }
+
+    async function openArticleReader(item) {
+      const reqId = ++currentArticleRequestId;
+
+      articleTitleEl.textContent = item.title;
+      articleSourceEl.textContent = item.source || "Prensa";
+      articleDateEl.textContent = formatRelativeTime(item.pubDate);
+      articleOrigTopEl.href = item.link || "#";
+      articleOrigBottomEl.href = item.link || "#";
+
+      if (item.image) {
+        articleImgEl.src = item.image;
+        articleImgEl.style.display = "block";
+      } else {
+        articleImgEl.style.display = "none";
+      }
+
+      // Mostrar resumen inicial inmediatamente mientras carga el texto completo
+      articleBodyEl.innerHTML = item.summary
+        ? `<p>${escapeHtml(item.summary)}</p>`
+        : `<p style="font-style:italic;color:var(--ink-muted);">Preparando artículo...</p>`;
+
+      articleStatusBarEl.style.display = "block";
+      articleStatusBarEl.textContent = "⏳ Descargando el artículo completo para leerlo aquí...";
+
+      openModal(articleModalEl);
+      document.querySelector(".article-scroll").scrollTop = 0;
+
+      if (!item.link || item.link === "#") {
+        articleStatusBarEl.style.display = "none";
+        return;
+      }
+
+      const fullData = await fetchFullArticleContent(item.link);
+      if (reqId !== currentArticleRequestId) return; // El usuario abrió otra noticia
+
+      if (fullData && fullData.paragraphs.length >= 2) {
+        if (!item.image && fullData.image) {
+          articleImgEl.src = fullData.image;
+          articleImgEl.style.display = "block";
+        }
+        articleBodyEl.innerHTML = fullData.paragraphs
+          .map((b) => `<${b.tag}>${escapeHtml(b.text)}</${b.tag}>`)
+          .join("");
+        articleStatusBarEl.style.display = "none";
+      } else {
+        articleStatusBarEl.textContent =
+          "ℹ️ Este medio limita la lectura externa automática. Te mostramos el resumen disponible y puedes abrir el original abajo.";
+      }
+    }
+
+    closeArticleBtn.addEventListener("click", () => closeModal(articleModalEl));
+    articleModalEl.addEventListener("click", (e) => {
+      if (e.target === articleModalEl) closeModal(articleModalEl);
+    });
+
     /* =========================================================================
-       5. SECCIÓN 3 — MINI CALENDARIO + GOOGLE CALENDAR (APPS SCRIPT) + TO-DO
+       5. SECCIÓN 3 — MINI CALENDARIO + GOOGLE CALENDAR (CON CLIC PARA QUITAR) + TO-DO
        ========================================================================= */
     const calendarContainerEl = document.getElementById("calendar-events-container");
     const refreshCalendarBtn = document.getElementById("refresh-calendar-btn");
+    const restoreCalBtn = document.getElementById("restore-cal-btn");
     const miniCalMonthEl = document.getElementById("mini-cal-month");
     const miniCalGridEl = document.getElementById("mini-cal-grid");
     const calPrevBtn = document.getElementById("cal-prev-btn");
@@ -1993,6 +2852,8 @@
     const calResetDayBtn = document.getElementById("cal-reset-day-btn");
 
     const TODO_STORAGE_KEY = "madrid_student_chronicle_todos_v1";
+    const DISMISSED_CAL_KEY = "madrid_student_chronicle_dismissed_cal_v1";
+
     const todoFormEl = document.getElementById("todo-form");
     const todoInputEl = document.getElementById("todo-input");
     const todoCategoryEl = document.getElementById("todo-category");
@@ -2004,8 +2865,9 @@
 
     let currentTodoFilter = "all";
     let todos = loadTodos();
+    let dismissedCalIds = loadDismissedCalIds();
     let calendarEvents = [];
-    let calendarState = "idle"; // idle | unconfigured | loading | ok | error
+    let calendarState = "idle";
 
     const todayNow = new Date();
     let calViewYear = todayNow.getFullYear();
@@ -2025,6 +2887,59 @@
       localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(todos));
     }
 
+    function loadDismissedCalIds() {
+      try {
+        const raw = localStorage.getItem(DISMISSED_CAL_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveDismissedCalIds() {
+      localStorage.setItem(DISMISSED_CAL_KEY, JSON.stringify(dismissedCalIds));
+    }
+
+    function getCalEventId(ev) {
+      return `${ev.start || ""}__${(ev.title || "").trim()}`;
+    }
+
+    function getVisibleCalendarEvents() {
+      return calendarEvents.filter((ev) => !dismissedCalIds.includes(getCalEventId(ev)));
+    }
+
+    function updateRestoreCalButton() {
+      const hiddenCount = calendarEvents.filter((ev) => dismissedCalIds.includes(getCalEventId(ev))).length;
+      if (hiddenCount > 0) {
+        restoreCalBtn.style.display = "inline-block";
+        restoreCalBtn.textContent = `↺ Restaurar (${hiddenCount})`;
+      } else {
+        restoreCalBtn.style.display = "none";
+      }
+    }
+
+    function dismissCalendarEvent(ev, rowEl) {
+      const id = getCalEventId(ev);
+      if (!dismissedCalIds.includes(id)) {
+        dismissedCalIds.push(id);
+        saveDismissedCalIds();
+      }
+      rowEl.classList.add("dismissing");
+      setTimeout(() => {
+        updateRestoreCalButton();
+        renderMiniCalendar();
+        renderCalendarEventsList();
+      }, 210);
+    }
+
+    restoreCalBtn.addEventListener("click", () => {
+      dismissedCalIds = [];
+      saveDismissedCalIds();
+      updateRestoreCalButton();
+      renderMiniCalendar();
+      renderCalendarEventsList();
+    });
+
     function isExamTitle(text) {
       return /examen|control|prueba|test|entrega|recuperaci/i.test(text || "");
     }
@@ -2035,7 +2950,7 @@
         if (!map[k]) map[k] = { cal: false, exam: false, todo: false };
       };
 
-      calendarEvents.forEach((ev) => {
+      getVisibleCalendarEvents().forEach((ev) => {
         const d = new Date(ev.start);
         if (isNaN(d.getTime())) return;
         const key = toLocalDateKey(d);
@@ -2059,7 +2974,7 @@
       const monthName = monthDate.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
       miniCalMonthEl.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
-      const firstWeekday = (monthDate.getDay() + 6) % 7; // Lunes=0 ... Domingo=6
+      const firstWeekday = (monthDate.getDay() + 6) % 7;
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
       const todayKey = toLocalDateKey(new Date());
       const markers = buildDayMarkersMap();
@@ -2101,7 +3016,27 @@
       }
     }
 
+    function createClickableCalEventRow(ev, subtitleText, tagText, isExam) {
+      const row = document.createElement("div");
+      row.className = "calendar-event-item is-clickable";
+      row.title = "Haz clic para marcar como hecho y quitarlo de la web";
+      row.innerHTML = `
+        <div class="cal-event-left">
+          <span class="cal-check-circle" aria-hidden="true">✓</span>
+          <div class="event-title-wrap">
+            <span class="event-title">${escapeHtml(ev.title)}</span>
+            <span class="event-date">${subtitleText}</span>
+          </div>
+        </div>
+        <span class="event-tag ${isExam ? "exam" : ""}">${tagText}</span>
+      `;
+      row.addEventListener("click", () => dismissCalendarEvent(ev, row));
+      return row;
+    }
+
     function renderCalendarEventsList() {
+      const visibleCalEvents = getVisibleCalendarEvents();
+
       if (selectedCalDateKey) {
         const [y, m, d] = selectedCalDateKey.split("-").map(Number);
         const labelDate = new Date(y, m - 1, d).toLocaleDateString("es-ES", {
@@ -2112,7 +3047,7 @@
         calListLabelEl.textContent = `Eventos del ${labelDate}`;
         calResetDayBtn.style.display = "inline-block";
 
-        const dayCalEvents = calendarEvents.filter((ev) => {
+        const dayCalEvents = visibleCalEvents.filter((ev) => {
           const dt = new Date(ev.start);
           return !isNaN(dt.getTime()) && toLocalDateKey(dt) === selectedCalDateKey;
         });
@@ -2120,27 +3055,27 @@
         const dayTodos = todos.filter((t) => t.due === selectedCalDateKey && !t.done);
 
         if (dayCalEvents.length === 0 && dayTodos.length === 0) {
-          calendarContainerEl.innerHTML = `<p class="calendar-placeholder">Día libre: no tienes exámenes ni tareas guardadas para esta fecha.</p>`;
+          calendarContainerEl.innerHTML = `<p class="calendar-placeholder">Día libre: no tienes exámenes ni tareas pendientes para esta fecha.</p>`;
           return;
         }
 
         calendarContainerEl.innerHTML = "";
+        if (dayCalEvents.length > 0) {
+          const hint = document.createElement("div");
+          hint.className = "calendar-hint";
+          hint.textContent = "Haz clic en un evento de Calendar para marcarlo hecho y quitarlo de aquí.";
+          calendarContainerEl.appendChild(hint);
+        }
+
         dayCalEvents.forEach((ev) => {
           const dt = new Date(ev.start);
           const timeStr = ev.allDay
             ? "Todo el día"
             : dt.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
           const exam = isExamTitle(ev.title);
-          const row = document.createElement("div");
-          row.className = "calendar-event-item";
-          row.innerHTML = `
-            <div class="event-title-wrap">
-              <span class="event-title">${escapeHtml(ev.title)}</span>
-              <span class="event-date">📅 Google Calendar · ${timeStr}</span>
-            </div>
-            <span class="event-tag ${exam ? "exam" : ""}">${exam ? "EXAMEN" : "EVENTO"}</span>
-          `;
-          calendarContainerEl.appendChild(row);
+          calendarContainerEl.appendChild(
+            createClickableCalEventRow(ev, `📅 Google Calendar · ${timeStr}`, exam ? "EXAMEN" : "EVENTO", exam)
+          );
         });
 
         dayTodos.forEach((t) => {
@@ -2187,13 +3122,18 @@
         return;
       }
 
-      if (!calendarEvents.length) {
-        calendarContainerEl.innerHTML = `<p class="calendar-placeholder">No hay exámenes ni eventos próximos en los siguientes 60 días.</p>`;
+      if (!visibleCalEvents.length) {
+        calendarContainerEl.innerHTML = `<p class="calendar-placeholder">¡Todo completado! No quedan eventos pendientes por mostrar.</p>`;
         return;
       }
 
       calendarContainerEl.innerHTML = "";
-      calendarEvents.slice(0, 6).forEach((ev) => {
+      const hint = document.createElement("div");
+      hint.className = "calendar-hint";
+      hint.textContent = "Toca cualquier evento ya hecho para quitarlo de la web.";
+      calendarContainerEl.appendChild(hint);
+
+      visibleCalEvents.slice(0, 6).forEach((ev) => {
         const evDate = new Date(ev.start);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
@@ -2214,16 +3154,9 @@
           ? ""
           : ` · ${evDate.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}`;
 
-        const row = document.createElement("div");
-        row.className = "calendar-event-item";
-        row.innerHTML = `
-          <div class="event-title-wrap">
-            <span class="event-title">${escapeHtml(ev.title)}</span>
-            <span class="event-date">${formattedDate}${timePart}</span>
-          </div>
-          <span class="event-tag ${exam ? "exam" : ""}">${countdown}</span>
-        `;
-        calendarContainerEl.appendChild(row);
+        calendarContainerEl.appendChild(
+          createClickableCalEventRow(ev, `${formattedDate}${timePart}`, countdown, exam)
+        );
       });
     }
 
@@ -2233,6 +3166,7 @@
       if (!url || url === "PEGA_AQUI_TU_URL_DE_GOOGLE_APPS_SCRIPT") {
         calendarState = "unconfigured";
         calendarEvents = [];
+        updateRestoreCalButton();
         renderMiniCalendar();
         renderCalendarEventsList();
         return;
@@ -2251,6 +3185,7 @@
         calendarState = "error";
       }
 
+      updateRestoreCalButton();
       renderMiniCalendar();
       renderCalendarEventsList();
     }
@@ -2382,7 +3317,324 @@
     fetchGoogleCalendarEvents();
 
     /* =========================================================================
-       6. CIERRE EDITORIAL — CITA / CONSEJO DE ESTUDIO DIARIO
+       6. ASISTENTE IA INTEGRADO (GRATUITO + GEMINI OPCIONAL + WIKIPEDIA BACKUP)
+       ========================================================================= */
+    const AI_KEY_STORAGE = "madrid_student_chronicle_gemini_key_v1";
+    const aiModalEl = document.getElementById("ai-modal");
+    const openAiHeaderBtn = document.getElementById("open-ai-header-btn");
+    const openAiFabBtn = document.getElementById("open-ai-fab");
+    const closeAiBtn = document.getElementById("close-ai-btn");
+    const aiMessagesEl = document.getElementById("ai-messages");
+    const aiFormEl = document.getElementById("ai-form");
+    const aiInputEl = document.getElementById("ai-input");
+    const aiSendBtn = document.getElementById("ai-send-btn");
+    const aiClearBtn = document.getElementById("ai-clear-btn");
+    const aiEngineStatusEl = document.getElementById("ai-engine-status");
+    const aiSettingsToggleBtn = document.getElementById("ai-settings-toggle");
+    const aiSettingsDrawerEl = document.getElementById("ai-settings-drawer");
+    const aiGeminiKeyInput = document.getElementById("ai-gemini-key-input");
+    const aiSaveKeyBtn = document.getElementById("ai-save-key-btn");
+    const aiRemoveKeyBtn = document.getElementById("ai-remove-key-btn");
+    const aiChipBtns = document.querySelectorAll(".ai-chip");
+
+    let aiConversation = [];
+    let aiBusy = false;
+
+    function getSavedGeminiKey() {
+      return (localStorage.getItem(AI_KEY_STORAGE) || "").trim();
+    }
+
+    function updateAiStatusLabel() {
+      if (getSavedGeminiKey()) {
+        aiEngineStatusEl.textContent = "Conectado con tu clave personal de Google Gemini";
+      } else {
+        aiEngineStatusEl.textContent = "Modo IA gratuito automático + respaldo Enciclopedia";
+      }
+    }
+
+    function formatAiMarkdown(text) {
+      let safe = escapeHtml(text || "");
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+      const lines = safe.split("\n");
+      let html = "";
+      let inList = false;
+
+      lines.forEach((line) => {
+        const trimmed = line.trim();
+        if (/^[-*•]\s+/.test(trimmed)) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${trimmed.replace(/^[-*•]\s+/, "")}</li>`;
+        } else {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          if (trimmed.length > 0) {
+            html += `<p style="margin-bottom:6px;">${trimmed}</p>`;
+          }
+        }
+      });
+
+      if (inList) html += "</ul>";
+      return html || safe;
+    }
+
+    function appendAiMessage(role, content, labelOverride, isRawHtml = false) {
+      const box = document.createElement("div");
+      box.className = `ai-msg ${role}`;
+      const metaLabel = labelOverride || (role === "user" ? "Tú" : "Redacción IA");
+      box.innerHTML = `
+        <div class="ai-msg-meta">${escapeHtml(metaLabel)}</div>
+        <div class="ai-msg-body">${isRawHtml ? content : formatAiMarkdown(content)}</div>
+      `;
+      aiMessagesEl.appendChild(box);
+      aiMessagesEl.scrollTop = aiMessagesEl.scrollHeight;
+      return box;
+    }
+
+    function initAiWelcome() {
+      aiMessagesEl.innerHTML = "";
+      aiConversation = [];
+      appendAiMessage(
+        "bot",
+        "¡Hola! Soy el asistente **IA** de tu periódico. Pregúntame cualquier duda de clase (Matemáticas, Física y Química, Historia, Lengua, Inglés, Francés), pídeme resúmenes o curiosidades de tecnología y videojuegos.",
+        "Redacción IA"
+      );
+    }
+
+    async function askGeminiDirect(apiKey, promptText) {
+      const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      const historyContents = aiConversation.slice(-6).map((m) => ({
+        role: m.role === "user" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+      historyContents.push({ role: "user", parts: [{ text: promptText }] });
+
+      for (const model of models) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetchWithTimeout(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{ text: "Eres un asistente claro, cercano y preciso en español para un estudiante de secundaria en Madrid. Responde de forma ordenada y útil." }]
+              },
+              contents: historyContents
+            })
+          }, 15000);
+
+          if (!res.ok) continue;
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) return { text: reply, source: "Google Gemini" };
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    async function askFreeAiServer(promptText) {
+      const messages = [
+        {
+          role: "system",
+          content: "Eres un asistente educativo claro, útil y directo en español para un estudiante de 2º de ESO. Usa listas y negritas cuando ayuden a estudiar."
+        },
+        ...aiConversation.slice(-6).map((m) => ({
+          role: m.role === "user" ? "user" : "assistant",
+          content: m.text
+        })),
+        { role: "user", content: promptText }
+      ];
+
+      // Intento 1: Pollinations OpenAI-compatible POST
+      try {
+        const res = await fetchWithTimeout("https://text.pollinations.ai/openai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: "openai", messages })
+        }, 16000);
+        if (res.ok) {
+          const data = await res.json();
+          const reply = data?.choices?.[0]?.message?.content;
+          if (reply && reply.trim().length > 2) {
+            return { text: reply.trim(), source: "Redacción IA" };
+          }
+        }
+      } catch (_) {}
+
+      // Intento 2: Pollinations texto directo GET
+      try {
+        const systemPrefix = "Responde en español de forma clara y útil para un estudiante: ";
+        const res = await fetchWithTimeout(
+          `https://text.pollinations.ai/${encodeURIComponent(systemPrefix + promptText)}`,
+          {},
+          15000
+        );
+        if (res.ok) {
+          const txt = (await res.text()).trim();
+          if (txt.length > 2 && !txt.startsWith("<!DOCTYPE")) {
+            return { text: txt, source: "Redacción IA" };
+          }
+        }
+      } catch (_) {}
+
+      return null;
+    }
+
+    async function askWikipediaFallback(query) {
+      try {
+        const cleanQuery = query
+          .replace(/^(qué es|que es|quién es|quien es|explícame|explicame|háblame de|hablame de|resumen de|dime sobre|como funciona|cómo funciona)\s+/i, "")
+          .replace(/[¿?¡!]/g, "")
+          .trim();
+
+        const searchUrl = `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQuery || query)}&utf8=&format=json&origin=*`;
+        const searchRes = await fetchWithTimeout(searchUrl, {}, 8000);
+        if (!searchRes.ok) return null;
+        const searchData = await searchRes.json();
+        const firstHit = searchData?.query?.search?.[0];
+        if (!firstHit) return null;
+
+        const summaryUrl = `https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(firstHit.title)}`;
+        const sumRes = await fetchWithTimeout(summaryUrl, {}, 8000);
+        if (!sumRes.ok) return null;
+        const sumData = await sumRes.json();
+        if (!sumData.extract) return null;
+
+        const pageLink = sumData?.content_urls?.desktop?.page || `https://es.wikipedia.org/wiki/${encodeURIComponent(firstHit.title)}`;
+        return {
+          html: `
+            <p style="margin-bottom:8px;"><strong>${escapeHtml(sumData.title)}</strong></p>
+            <p style="margin-bottom:8px;">${escapeHtml(sumData.extract)}</p>
+            <p style="font-size:0.78rem;color:var(--ink-muted);">
+              <a href="${escapeHtml(pageLink)}" target="_blank" rel="noopener noreferrer">Seguir leyendo en Wikipedia ↗</a> ·
+              <em>(El servidor IA gratuito no respondió desde esta red; puedes añadir tu clave gratuita de Gemini en ⚙️ Clave para respuestas conversacionales completas).</em>
+            </p>
+          `,
+          plain: sumData.extract,
+          source: "Respaldo Enciclopedia"
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function handleAiSubmit(promptText) {
+      if (!promptText || aiBusy) return;
+      aiBusy = true;
+      aiSendBtn.disabled = true;
+
+      appendAiMessage("user", promptText);
+      const thinkingEl = appendAiMessage("bot", "Pensando respuesta...", "Redacción IA");
+
+      let finalResult = null;
+      const savedKey = getSavedGeminiKey();
+
+      if (savedKey) {
+        finalResult = await askGeminiDirect(savedKey, promptText);
+      }
+
+      if (!finalResult) {
+        finalResult = await askFreeAiServer(promptText);
+      }
+
+      if (finalResult) {
+        thinkingEl.querySelector(".ai-msg-meta").textContent = finalResult.source;
+        thinkingEl.querySelector(".ai-msg-body").innerHTML = formatAiMarkdown(finalResult.text);
+        aiConversation.push({ role: "user", text: promptText });
+        aiConversation.push({ role: "bot", text: finalResult.text });
+      } else {
+        const wikiRes = await askWikipediaFallback(promptText);
+        if (wikiRes) {
+          thinkingEl.querySelector(".ai-msg-meta").textContent = wikiRes.source;
+          thinkingEl.querySelector(".ai-msg-body").innerHTML = wikiRes.html;
+          aiConversation.push({ role: "user", text: promptText });
+          aiConversation.push({ role: "bot", text: wikiRes.plain });
+        } else {
+          thinkingEl.querySelector(".ai-msg-body").innerHTML =
+            `<p>No pude conectar con el servidor de IA en este momento (puede que el filtro del cole esté limitando la conexión). Prueba de nuevo en unos segundos o pulsa <strong>⚙️ Clave</strong> arriba para conectar tu propia clave gratuita de Google Gemini.</p>`;
+        }
+      }
+
+      aiMessagesEl.scrollTop = aiMessagesEl.scrollHeight;
+      aiBusy = false;
+      aiSendBtn.disabled = false;
+      aiInputEl.focus();
+    }
+
+    function openAiModal() {
+      updateAiStatusLabel();
+      aiGeminiKeyInput.value = getSavedGeminiKey();
+      openModal(aiModalEl);
+      setTimeout(() => aiInputEl.focus(), 100);
+    }
+
+    openAiHeaderBtn.addEventListener("click", openAiModal);
+    openAiFabBtn.addEventListener("click", openAiModal);
+    closeAiBtn.addEventListener("click", () => closeModal(aiModalEl));
+    aiModalEl.addEventListener("click", (e) => {
+      if (e.target === aiModalEl) closeModal(aiModalEl);
+    });
+
+    aiSettingsToggleBtn.addEventListener("click", () => {
+      aiSettingsDrawerEl.classList.toggle("open");
+    });
+
+    aiSaveKeyBtn.addEventListener("click", () => {
+      const key = aiGeminiKeyInput.value.trim();
+      if (key) {
+        localStorage.setItem(AI_KEY_STORAGE, key);
+      } else {
+        localStorage.removeItem(AI_KEY_STORAGE);
+      }
+      updateAiStatusLabel();
+      aiSettingsDrawerEl.classList.remove("open");
+      appendAiMessage("bot", key ? "Clave de **Google Gemini** guardada solo en este navegador. ¡Listo!" : "Se ha vuelto al modo IA gratuito automático.", "Sistema");
+    });
+
+    aiRemoveKeyBtn.addEventListener("click", () => {
+      localStorage.removeItem(AI_KEY_STORAGE);
+      aiGeminiKeyInput.value = "";
+      updateAiStatusLabel();
+      aiSettingsDrawerEl.classList.remove("open");
+      appendAiMessage("bot", "Clave borrada. Usando modo IA gratuito automático.", "Sistema");
+    });
+
+    aiClearBtn.addEventListener("click", initAiWelcome);
+
+    aiChipBtns.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const prompt = chip.dataset.prompt;
+        aiInputEl.value = "";
+        handleAiSubmit(prompt);
+      });
+    });
+
+    aiFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = aiInputEl.value.trim();
+      if (!q) return;
+      aiInputEl.value = "";
+      handleAiSubmit(q);
+    });
+
+    // Cerrar cualquier modal con tecla Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (articleModalEl.classList.contains("open")) closeModal(articleModalEl);
+        if (aiModalEl.classList.contains("open")) closeModal(aiModalEl);
+      }
+    });
+
+    updateAiStatusLabel();
+    initAiWelcome();
+
+    /* =========================================================================
+       7. CIERRE EDITORIAL — CITA / CONSEJO DE ESTUDIO DIARIO
        ========================================================================= */
     const EDITORIAL_QUOTES = [
       { text: "No estudies solo para aprobar mañana; entiende las ideas de hoy y el examen será un trámite.", author: "Consejo Editorial · Técnica Feynman" },
