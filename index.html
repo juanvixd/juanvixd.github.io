@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Madrid Student Chronicle</title>
+
+  <!-- Tipografías clásicas de periódico + interfaz moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --paper-card: #FBF8F1;
+      --paper-muted: #EDE5D5;
+      --ink: #1C1917;
+      --ink-soft: #44403C;
+      --ink-muted: #78716C;
+      --border: #2B2623;
+      --border-soft: rgba(28, 25, 23, 0.22);
+      --gold: #C5941B;
+      --gold-bright: #E5B22C;
+      --gold-bg: #FFF9E6;
+      --crimson: #B91C1C;
+      --crimson-bg: #FEF2F2;
+      --forest: #1E5631;
+      --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.06);
+      --shadow-md: 0 6px 18px rgba(28, 25, 23, 0.09);
+      --radius: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(28, 25, 23, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, #F8F4EB 0%, #F4EEE2 100%);
+      background-size: 22px 22px, 100% 100%;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .newspaper-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Animaciones de entrada suaves */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(0.82);
+      }
+    }
+
+    @keyframes goldGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(229, 178, 44, 0.45), 0 4px 16px rgba(197, 148, 27, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(229, 178, 44, 0.72), 0 6px 22px rgba(197, 148, 27, 0.42);
+      }
+    }
+
+    .reveal {
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .reveal-delay-1 { animation-delay: 0.08s; }
+    .reveal-delay-2 { animation-delay: 0.16s; }
+    .reveal-delay-3 { animation-delay: 0.24s; }
+    .reveal-delay-4 { animation-delay: 0.32s; }
+
+    /* ================= CABECERA / MASTHEAD ================= */
+    .masthead {
+      border-top: 4px double var(--border);
+      border-bottom: 4px double var(--border);
+      padding: 14px 0 16px;
+      margin-bottom: 24px;
+    }
+
+    .masthead-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .masthead-main {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .masthead-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 4.3vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .masthead-subtitle {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .ear-box {
+      border: 1px solid var(--border);
+      background: var(--paper-card);
+      padding: 10px 14px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ear-box.right {
+      text-align: right;
+    }
+
+    .ear-label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .live-date {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: capitalize;
+    }
+
+    .live-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    .weather-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .weather-icon {
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .weather-temp {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .weather-desc {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* ================= LAYOUT PRINCIPAL ================= */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    .section-card {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-kicker {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.48rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* ================= SECCIÓN 1: HORARIO ================= */
+    .status-strip {
+      background: var(--paper-muted);
+      border-left: 3px solid var(--border);
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-strip strong {
+      font-weight: 700;
+    }
+
+    .btn-mini {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--ink);
+      color: var(--paper-card);
+    }
+
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .day-tab {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      padding: 8px 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .day-tab:hover {
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .day-tab.active {
+      background: var(--ink);
+      color: var(--paper-card);
+      border-color: var(--ink);
+    }
+
+    .day-tab.is-today::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .slot-item {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--paper);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .slot-item:hover {
+      border-color: var(--border);
+      transform: translateX(2px);
+    }
+
+    .slot-item.is-break {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--paper),
+        var(--paper) 8px,
+        var(--paper-muted) 8px,
+        var(--paper-muted) 16px
+      );
+      border-style: dashed;
+      padding: 9px 14px;
+    }
+
+    .slot-item.is-past {
+      opacity: 0.62;
+    }
+
+    /* Resaltado dorado activo "AHORA MISMO" */
+    .slot-item.is-now {
+      background: var(--gold-bg);
+      border: 2px solid var(--gold-bright);
+      border-style: solid;
+      opacity: 1;
+      animation: goldGlow 2.4s ease-in-out infinite;
+      transform: scale(1.01);
+      z-index: 2;
+    }
+
+    .slot-time {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      border-right: 1px solid var(--border-soft);
+      padding-right: 10px;
+      line-height: 1.3;
+    }
+
+    .slot-body {
+      min-width: 0;
+    }
+
+    .slot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-subject {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .slot-item.is-break .slot-subject {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+
+    .slot-teacher {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .now-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold);
+      color: #FFFFFF;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .now-badge .blink-dot {
+      display: inline-block;
+      animation: pulseDot 1.1s infinite ease-in-out;
+    }
+
+    .slot-progress-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slot-progress-bar {
+      flex: 1;
+      height: 5px;
+      background: rgba(197, 148, 27, 0.22);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .slot-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      transition: width 0.5s linear;
+    }
+
+    .slot-remaining {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #8A6508;
+      white-space: nowrap;
+    }
+
+    /* ================= SECCIÓN 3: CALENDAR & TO-DO ================= */
+    .quick-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .quick-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .quick-link-btn:hover {
+      background: var(--ink);
+      color: var(--paper-card);
+    }
+
+    .calendar-box {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .calendar-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .calendar-box-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .calendar-event-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dotted var(--border-soft);
+      font-size: 0.84rem;
+    }
+
+    .calendar-event-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .event-title-wrap {
+      min-width: 0;
+    }
+
+    .event-title {
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+
+    .event-date {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .event-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      background: var(--paper-card);
+    }
+
+    .event-tag.exam {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: var(--crimson-bg);
+    }
+
+    .calendar-placeholder {
+      font-size: 0.79rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .calendar-placeholder code {
+      background: var(--paper-muted);
+      padding: 1px 5px;
+      font-size: 0.74rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* To-Do Form & List */
+    .todo-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .todo-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .todo-input,
+    .todo-select,
+    .todo-date {
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .todo-input:focus,
+    .todo-select:focus,
+    .todo-date:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(229, 178, 44, 0.25);
+    }
+
+    .todo-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .todo-meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper-card);
+      border: 1px solid var(--ink);
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: #332E2A;
+    }
+
+    .todo-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+    }
+
+    .todo-filters {
+      display: flex;
+      gap: 4px;
+    }
+
+    .filter-pill {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: var(--paper-card);
+      border-color: var(--ink);
+    }
+
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      padding: 9px 11px;
+      transition: border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .todo-item:hover {
+      border-color: var(--border);
+    }
+
+    .todo-item.done {
+      opacity: 0.58;
+      background: var(--paper-muted);
+    }
+
+    .todo-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .todo-checkbox {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .todo-text {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .todo-item.done .todo-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .todo-submeta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+
+    .todo-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1px 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--paper-card);
+      color: var(--ink-soft);
+    }
+
+    .todo-tag.Examen {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: var(--crimson-bg);
+    }
+
+    .todo-tag.Deberes {
+      border-color: #1D4ED8;
+      color: #1E40AF;
+      background: #EFF6FF;
+    }
+
+    .todo-tag.Proyecto {
+      border-color: var(--forest);
+      color: var(--forest);
+      background: #ECFDF5;
+    }
+
+    .todo-due {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .todo-delete {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 5px;
+      transition: color 0.15s ease;
+    }
+
+    .todo-delete:hover {
+      color: var(--crimson);
+    }
+
+    .todo-empty {
+      text-align: center;
+      padding: 22px 12px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: var(--ink-muted);
+      border: 1px dashed var(--border-soft);
+      font-size: 0.92rem;
+    }
+
+    /* ================= SECCIÓN 2: NOTICIAS EN DIRECTO ================= */
+    .news-section {
+      margin-bottom: 28px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--crimson-bg);
+      color: var(--crimson);
+      border: 1px solid var(--crimson);
+      padding: 3px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .live-pill .live-dot {
+      display: inline-block;
+      animation: pulseDot 1s infinite ease-in-out;
+    }
+
+    .news-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .news-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .news-tab {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      color: var(--ink-soft);
+      transition: all 0.18s ease;
+    }
+
+    .news-tab.active,
+    .news-tab:hover {
+      background: var(--ink);
+      color: var(--paper-card);
+      border-color: var(--ink);
+    }
+
+    .news-updated {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .news-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .news-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--paper-muted);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .news-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(8%) contrast(1.02);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .news-card:hover .news-thumb {
+      transform: scale(1.04);
+      filter: sepia(0%) contrast(1.04);
+    }
+
+    .news-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #EAE1CF 0%, #DFD3BC 100%);
+      color: var(--ink-soft);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .news-category-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--ink);
+      color: var(--paper-card);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 3px 8px;
+    }
+
+    .news-category-badge.rm {
+      background: #1B365D;
+      border-left: 3px solid var(--gold-bright);
+    }
+
+    .news-body {
+      padding: 13px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .news-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-meta {
+      margin-top: auto;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dotted var(--border-soft);
+    }
+
+    .news-loading {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 32px 16px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    /* ================= CIERRE EDITORIAL ================= */
+    .editorial-footer {
+      border-top: 4px double var(--border);
+      border-bottom: 2px solid var(--border);
+      background: var(--paper-card);
+      padding: 26px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-kicker {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .daily-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.12rem, 2.2vw, 1.42rem);
+      color: var(--ink);
+      max-width: 780px;
+      margin: 0 auto 10px;
+      line-height: 1.5;
+    }
+
+    .daily-quote-author {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .colophon {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ================= RESPONSIVE CHROMEBOOK & MÓVIL ================= */
+    @media (max-width: 1024px) {
+      .masthead-main {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .ear-box,
+      .ear-box.right {
+        text-align: center;
+      }
+      .weather-row {
+        justify-content: center;
+      }
+      .editorial-grid {
+        grid-template-columns: 1fr;
+      }
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px 10px 36px;
+      }
+      .section-card {
+        padding: 16px 14px;
+      }
+      .slot-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .slot-time {
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+        padding-right: 0;
+        padding-bottom: 4px;
+      }
+      .todo-meta-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .todo-meta-row .btn-primary {
+        grid-column: 1 / -1;
+      }
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .colophon {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="newspaper-shell">
+
+    <!-- ================= CABECERA SUPERIOR ================= -->
+    <header class="masthead reveal">
+      <div class="masthead-top-bar">
+        <span>Madrid, España · Edición Escolar</span>
+        <span id="edition-number">Edición Diaria</span>
+        <span>juanvixd.github.io</span>
+      </div>
+
+      <div class="masthead-main">
+        <div class="ear-box">
+          <div class="ear-label">Fecha y Hora Local</div>
+          <div id="live-date" class="live-date">Cargando fecha...</div>
+          <div id="live-clock" class="live-clock">--:--:--</div>
+        </div>
+
+        <div>
+          <h1 class="masthead-title">The Madrid Student Chronicle</h1>
+          <p class="masthead-subtitle">Horario inteligente, actualidad, Real Madrid y agenda diaria</p>
+        </div>
+
+        <div class="ear-box right">
+          <div class="ear-label">Clima en Madrid (En Vivo)</div>
+          <div class="weather-row">
+            <span id="weather-icon" class="weather-icon">🌤️</span>
+            <span id="weather-temp" class="weather-temp">--°C</span>
+          </div>
+          <div id="weather-desc" class="weather-desc">Actualizando estación...</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= FILA PRINCIPAL: HORARIO + AGENDA ================= -->
+    <main class="editorial-grid">
+
+      <!-- SECCIÓN 1: MI HORARIO INTELIGENTE -->
+      <section class="section-card reveal reveal-delay-1" aria-label="Horario Inteligente">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Sección I · Seguimiento en tiempo real</span>
+            <h2 class="section-title">Mi Horario Inteligente</h2>
+          </div>
+          <button type="button" id="jump-today-btn" class="btn-mini">Ir a hoy</button>
+        </div>
+
+        <div id="schedule-status" class="status-strip">
+          <span>Comprobando hora actual...</span>
+        </div>
+
+        <div class="day-tabs" role="tablist" aria-label="Días de la semana">
+          <button type="button" class="day-tab" data-day="1" role="tab">Lunes</button>
+          <button type="button" class="day-tab" data-day="2" role="tab">Martes</button>
+          <button type="button" class="day-tab" data-day="3" role="tab">Miérc.</button>
+          <button type="button" class="day-tab" data-day="4" role="tab">Jueves</button>
+          <button type="button" class="day-tab" data-day="5" role="tab">Viernes</button>
+        </div>
+
+        <div id="schedule-list" class="schedule-list"></div>
+      </section>
+
+      <!-- SECCIÓN 3: AGENDA, EXÁMENES (CALENDAR) Y TO-DO LIST -->
+      <section class="section-card reveal reveal-delay-2" aria-label="Tareas y Google Calendar">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Sección III · Organización personal</span>
+            <h2 class="section-title">Exámenes y Tareas</h2>
+          </div>
+          <span id="todo-counter" style="font-size:0.78rem;font-weight:600;color:var(--ink-soft);">0 pendientes</span>
+        </div>
+
+        <!-- Botones de acceso rápido -->
+        <div class="quick-links">
+          <a class="quick-link-btn" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer">
+            📅 Google Calendar
+          </a>
+          <a class="quick-link-btn" href="https://tasks.google.com" target="_blank" rel="noopener noreferrer">
+            ✅ Google Tasks
+          </a>
+        </div>
+
+        <!-- Bloque conectado a Google Calendar via Apps Script -->
+        <div class="calendar-box">
+          <div class="calendar-box-header">
+            <span class="calendar-box-title">📌 Próximos Exámenes y Eventos</span>
+            <button type="button" id="refresh-calendar-btn" class="btn-mini">Sincronizar</button>
+          </div>
+          <div id="calendar-events-container">
+            <p class="calendar-placeholder">Cargando eventos...</p>
+          </div>
+        </div>
+
+        <!-- Formulario To-Do -->
+        <form id="todo-form" class="todo-form">
+          <div class="todo-input-row">
+            <input
+              type="text"
+              id="todo-input"
+              class="todo-input"
+              placeholder="Añadir deberes, examen o recordatorio..."
+              maxlength="140"
+              required
+            />
+          </div>
+          <div class="todo-meta-row">
+            <select id="todo-category" class="todo-select" aria-label="Categoría">
+              <option value="Deberes">Deberes</option>
+              <option value="Examen">Examen</option>
+              <option value="Proyecto">Proyecto</option>
+              <option value="Personal">Personal</option>
+            </select>
+            <input type="date" id="todo-date" class="todo-date" aria-label="Fecha límite" />
+            <button type="submit" class="btn-primary">Añadir</button>
+          </div>
+        </form>
+
+        <div class="todo-toolbar">
+          <div class="todo-filters">
+            <button type="button" class="filter-pill active" data-filter="all">Todas</button>
+            <button type="button" class="filter-pill" data-filter="pending">Pendientes</button>
+            <button type="button" class="filter-pill" data-filter="done">Hechas</button>
+          </div>
+          <button type="button" id="clear-done-btn" class="btn-mini">Limpiar hechas</button>
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
+    </main>
+
+    <!-- ================= SECCIÓN 2: NOTICIAS EN DIRECTO Y REAL MADRID ================= -->
+    <section class="section-card news-section reveal reveal-delay-3" aria-label="Noticias en Directo y Real Madrid">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Sección II · Teletipo y portada deportiva</span>
+          <h2 class="section-title">Noticias en Directo &amp; Real Madrid</h2>
+        </div>
+        <span class="live-pill"><span class="live-dot">●</span> EN DIRECTO</span>
+      </div>
+
+      <div class="news-controls">
+        <div class="news-tabs" role="tablist">
+          <button type="button" class="news-tab active" data-news-filter="all">Portada Mixta</button>
+          <button type="button" class="news-tab" data-news-filter="rm">⚽ Real Madrid</button>
+          <button type="button" class="news-tab" data-news-filter="top">🗞️ Actualidad Top</button>
+        </div>
+        <div class="news-updated">
+          <span id="news-timestamp">Actualizando noticias...</span>
+          <button type="button" id="refresh-news-btn" class="btn-mini">Actualizar</button>
+        </div>
+      </div>
+
+      <div id="news-grid" class="news-grid">
+        <div class="news-loading">Descargando teletipos de última hora...</div>
+      </div>
+    </section>
+
+    <!-- ================= CIERRE EDITORIAL ================= -->
+    <footer class="editorial-footer reveal reveal-delay-4">
+      <div class="footer-kicker">Cierre Editorial · Consejo del Día</div>
+      <blockquote id="daily-quote" class="daily-quote"></blockquote>
+      <div id="daily-quote-author" class="daily-quote-author"></div>
+      <button type="button" id="next-quote-btn" class="btn-mini">Ver otro consejo</button>
+
+      <div class="colophon">
+        <span>The Madrid Student Chronicle · Archivo personal de estudio</span>
+        <span>Clima vía Open-Meteo · Guardado local automático</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       CONFIGURACIÓN PRINCIPAL (PEGA AQUÍ TU URL DE GOOGLE APPS SCRIPT)
+       ========================================================================= */
+    const GOOGLE_CALENDAR_SCRIPT_URL = "PEGA_AQUI_TU_URL_DE_GOOGLE_APPS_SCRIPT";
+
+    /* =========================================================================
+       1. RELOJ EN VIVO, FECHA EN ESPAÑOL Y NÚMERO DE EDICIÓN
+       ========================================================================= */
+    const liveDateEl = document.getElementById("live-date");
+    const liveClockEl = document.getElementById("live-clock");
+    const editionNumberEl = document.getElementById("edition-number");
+
+    function getDayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = date - start;
+      return Math.floor(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function updateClockAndDate() {
+      const now = new Date();
+
+      const dateStr = now.toLocaleDateString("es-ES", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      liveDateEl.textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      liveClockEl.textContent = `${hh}:${mm}:${ss}`;
+
+      editionNumberEl.textContent = `Año ${now.getFullYear()} · Edición Nº ${getDayOfYear(now)}`;
+    }
+
+    updateClockAndDate();
+    setInterval(updateClockAndDate, 1000);
+
+    /* =========================================================================
+       2. CLIMA EN TIEMPO REAL DE MADRID (OPEN-METEO, CADA 30 MIN)
+       ========================================================================= */
+    const weatherIconEl = document.getElementById("weather-icon");
+    const weatherTempEl = document.getElementById("weather-temp");
+    const weatherDescEl = document.getElementById("weather-desc");
+
+    function decodeWeatherCode(code, isDay) {
+      const map = {
+        0:  [isDay ? "☀️" : "🌙", "Despejado"],
+        1:  [isDay ? "🌤️" : "🌙", "Mayormente despejado"],
+        2:  ["⛅", "Parcialmente nublado"],
+        3:  ["☁️", "Nublado"],
+        45: ["🌫️", "Niebla"],
+        48: ["🌫️", "Niebla helada"],
+        51: ["🌦️", "Llovizna ligera"],
+        53: ["🌦️", "Llovizna moderada"],
+        55: ["🌧️", "Llovizna intensa"],
+        61: ["🌧️", "Lluvia débil"],
+        63: ["🌧️", "Lluvia moderada"],
+        65: ["🌧️", "Lluvia fuerte"],
+        71: ["❄️", "Nieve ligera"],
+        73: ["❄️", "Nieve moderada"],
+        75: ["❄️", "Nieve intensa"],
+        80: ["🌦️", "Chubascos débiles"],
+        81: ["🌧️", "Chubascos moderados"],
+        82: ["⛈️", "Chubascos fuertes"],
+        95: ["⛈️", "Tormenta"],
+        96: ["⛈️", "Tormenta con granizo"],
+        99: ["⛈️", "Tormenta fuerte"]
+      };
+      return map[code] || ["🌡️", "Tiempo variable"];
+    }
+
+    async function fetchMadridWeather() {
+      const url =
+        "https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038&current=temperature_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&timezone=Europe%2FMadrid";
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Error Open-Meteo");
+        const data = await res.json();
+        const cur = data.current;
+        const temp = Math.round(cur.temperature_2m);
+        const feels = Math.round(cur.apparent_temperature);
+        const [icon, label] = decodeWeatherCode(cur.weather_code, cur.is_day === 1);
+
+        weatherIconEl.textContent = icon;
+        weatherTempEl.textContent = `${temp}°C`;
+        weatherDescEl.textContent = `${label} · Sensación ${feels}°C`;
+      } catch (err) {
+        weatherIconEl.textContent = "🌡️";
+        weatherTempEl.textContent = "--°C";
+        weatherDescEl.textContent = "Sin conexión meteorológica";
+      }
+    }
+
+    fetchMadridWeather();
+    setInterval(fetchMadridWeather, 30 * 60 * 1000);
+
+    /* =========================================================================
+       3. SECCIÓN 1 — HORARIO INTELIGENTE (LUNES A VIERNES)
+       ========================================================================= */
+    const SCHEDULE = {
+      1: {
+        name: "Lunes",
+        slots: [
+          { start: "08:00", end: "08:55", subject: "Educación Plástica, Visual y Audiovisual", teacher: "María del Rosario" },
+          { start: "08:55", end: "09:50", subject: "Lengua extranjera: Inglés", teacher: "Aroa Torres" },
+          { start: "09:50", end: "10:45", subject: "Física y Química", teacher: "Iván Turégano" },
+          { start: "10:45", end: "11:15", subject: "Break / Recreo", teacher: "", isBreak: true },
+          { start: "11:15", end: "12:10", subject: "Educación Física", teacher: "Mario Plou Rojas" },
+          { start: "12:10", end: "13:05", subject: "Lengua Castellana y Literatura B", teacher: "Ana María García" },
+          { start: "13:05", end: "13:15", subject: "Break / Cambio", teacher: "", isBreak: true },
+          { start: "13:15", end: "14:10", subject: "Tecnología y Digitalización", teacher: "Rita Allendesalazar" },
+          { start: "14:10", end: "15:05", subject: "Geografía e Historia", teacher: "Mónica Coronado" }
+        ]
+      },
+      2: {
+        name: "Martes",
+        slots: [
+          { start: "08:00", end: "08:55", subject: "Tutoría", teacher: "Mónica Coronado" },
+          { start: "08:55", end: "09:50", subject: "Lengua extranjera: Inglés", teacher: "Aroa Torres" },
+          { start: "09:50", end: "10:45", subject: "Religión", teacher: "Montserrat Sol" },
+          { start: "10:45", end: "11:15", subject: "Break / Recreo", teacher: "", isBreak: true },
+          { start: "11:15", end: "12:10", subject: "Matemáticas", teacher: "Sara Pérez Espino" },
+          { start: "12:10", end: "13:05", subject: "Lengua Castellana y Literatura B", teacher: "Ana María García" },
+          { start: "13:05", end: "13:15", subject: "Break / Cambio", teacher: "", isBreak: true },
+          { start: "13:15", end: "14:10", subject: "Geografía e Historia", teacher: "Mónica Coronado" },
+          { start: "14:10", end: "15:05", subject: "Lengua Castellana y Literatura B", teacher: "Ana María García" }
+        ]
+      },
+      3: {
+        name: "Miércoles",
+        slots: [
+          { start: "08:00", end: "08:55", subject: "Francés", teacher: "Beatriz Arenal" },
+          { start: "08:55", end: "09:50", subject: "Educación Física", teacher: "Mario Plou Rojas" },
+          { start: "09:50", end: "10:45", subject: "Matemáticas", teacher: "Sara Pérez Espino" },
+          { start: "10:45", end: "11:15", subject: "Break / Recreo", teacher: "", isBreak: true },
+          { start: "11:15", end: "12:10", subject: "Geografía e Historia", teacher: "Mónica Coronado" },
+          { start: "12:10", end: "13:05", subject: "Tecnología y Digitalización", teacher: "Rita Allendesalazar" },
+          { start: "13:05", end: "14:00", subject: "Lengua extranjera: Inglés", teacher: "Aroa Torres" }
+        ]
+      },
+      4: {
+        name: "Jueves",
+        slots: [
+          { start: "08:00", end: "08:55", subject: "Educación en Valores Cívicos", teacher: "Mónica Coronado" },
+          { start: "08:55", end: "09:50", subject: "Lengua Castellana y Literatura B", teacher: "Ana María García" },
+          { start: "09:50", end: "10:45", subject: "Matemáticas", teacher: "Sara Pérez Espino" },
+          { start: "10:45", end: "11:15", subject: "Break / Recreo", teacher: "", isBreak: true },
+          { start: "11:15", end: "12:10", subject: "Lengua extranjera: Inglés", teacher: "Aroa Torres" },
+          { start: "12:10", end: "13:05", subject: "Física y Química", teacher: "Iván Turégano" },
+          { start: "13:05", end: "14:00", subject: "Tecnología y Digitalización", teacher: "Rita Allendesalazar" }
+        ]
+      },
+      5: {
+        name: "Viernes",
+        slots: [
+          { start: "08:00", end: "08:55", subject: "Lengua extranjera: Inglés", teacher: "Aroa Torres" },
+          { start: "08:55", end: "09:50", subject: "Física y Química", teacher: "Iván Turégano" },
+          { start: "09:50", end: "10:45", subject: "Educación Plástica, Visual y Audiovisual", teacher: "María del Rosario" },
+          { start: "10:45", end: "11:15", subject: "Break / Recreo", teacher: "", isBreak: true },
+          { start: "11:15", end: "12:10", subject: "Matemáticas", teacher: "Sara Pérez Espino" },
+          { start: "12:10", end: "13:05", subject: "Lengua Castellana y Literatura B", teacher: "Ana María García" },
+          { start: "13:05", end: "14:00", subject: "Francés", teacher: "Beatriz Arenal" }
+        ]
+      }
+    };
+
+    const scheduleListEl = document.getElementById("schedule-list");
+    const scheduleStatusEl = document.getElementById("schedule-status");
+    const dayTabBtns = document.querySelectorAll(".day-tab");
+    const jumpTodayBtn = document.getElementById("jump-today-btn");
+
+    function timeToMinutes(t) {
+      const [h, m] = t.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function getDefaultSchoolDay() {
+      const day = new Date().getDay();
+      return (day >= 1 && day <= 5) ? day : 1;
+    }
+
+    let selectedDay = getDefaultSchoolDay();
+
+    function renderSchedule() {
+      const now = new Date();
+      const todayNum = now.getDay(); // 0=Dom, 1=Lun ... 5=Vie, 6=Sab
+      const nowMinutes = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      const isViewingToday = todayNum === selectedDay;
+
+      // Actualizar pestañas
+      dayTabBtns.forEach((btn) => {
+        const d = Number(btn.dataset.day);
+        btn.classList.toggle("active", d === selectedDay);
+        btn.classList.toggle("is-today", d === todayNum);
+      });
+
+      // Barra de estado inteligente (siempre referida a hoy real)
+      if (todayNum >= 1 && todayNum <= 5) {
+        const todaySlots = SCHEDULE[todayNum].slots;
+        const activeSlot = todaySlots.find((s) => {
+          const st = timeToMinutes(s.start);
+          const en = timeToMinutes(s.end);
+          return nowMinutes >= st && nowMinutes < en;
+        });
+
+        const firstStart = timeToMinutes(todaySlots[0].start);
+        const lastEnd = timeToMinutes(todaySlots[todaySlots.length - 1].end);
+
+        if (activeSlot) {
+          const minsLeft = Math.ceil(timeToMinutes(activeSlot.end) - nowMinutes);
+          scheduleStatusEl.innerHTML = `
+            <span>En curso ahora: <strong>${escapeHtml(activeSlot.subject)}</strong> · Quedan ${minsLeft} min</span>
+            ${!isViewingToday ? `<span style="font-size:0.75rem;color:var(--ink-muted);">Viendo ${SCHEDULE[selectedDay].name}</span>` : ""}
+          `;
+        } else if (nowMinutes < firstStart) {
+          const minsUntil = Math.ceil(firstStart - nowMinutes);
+          scheduleStatusEl.innerHTML = `
+            <span>Primera clase a las 08:00: <strong>${escapeHtml(todaySlots[0].subject)}</strong> (en ${minsUntil} min)</span>
+          `;
+        } else if (nowMinutes >= lastEnd) {
+          scheduleStatusEl.innerHTML = `
+            <span>Jornada escolar terminada por hoy (${SCHEDULE[todayNum].name}). <strong>¡Buen trabajo!</strong></span>
+          `;
+        }
+      } else {
+        scheduleStatusEl.innerHTML = `
+          <span>Fin de semana · Mostrando el horario de <strong>${SCHEDULE[selectedDay].name}</strong></span>
+        `;
+      }
+
+      // Renderizar filas del día seleccionado
+      const slots = SCHEDULE[selectedDay].slots;
+      scheduleListEl.innerHTML = "";
+
+      slots.forEach((slot) => {
+        const startMin = timeToMinutes(slot.start);
+        const endMin = timeToMinutes(slot.end);
+        const isNow = isViewingToday && nowMinutes >= startMin && nowMinutes < endMin;
+        const isPast = isViewingToday && nowMinutes >= endMin;
+
+        const row = document.createElement("div");
+        row.className = "slot-item";
+        if (slot.isBreak) row.classList.add("is-break");
+        if (isPast) row.classList.add("is-past");
+        if (isNow) row.classList.add("is-now");
+
+        let progressHtml = "";
+        if (isNow) {
+          const total = endMin - startMin;
+          const elapsed = nowMinutes - startMin;
+          const pct = Math.min(100, Math.max(0, (elapsed / total) * 100));
+          const minsLeft = Math.max(1, Math.ceil(endMin - nowMinutes));
+          progressHtml = `
+            <div class="slot-progress-wrap">
+              <div class="slot-progress-bar">
+                <div class="slot-progress-fill" style="width:${pct.toFixed(1)}%"></div>
+              </div>
+              <span class="slot-remaining">Faltan ${minsLeft} min</span>
+            </div>
+          `;
+        }
+
+        row.innerHTML = `
+          <div class="slot-time">${slot.start} – ${slot.end}</div>
+          <div class="slot-body">
+            <div class="slot-top">
+              <div class="slot-subject">${escapeHtml(slot.subject)}</div>
+              ${isNow ? `<span class="now-badge"><span class="blink-dot">●</span> AHORA MISMO</span>` : ""}
+            </div>
+            ${slot.teacher ? `<div class="slot-teacher">Prof. ${escapeHtml(slot.teacher)}</div>` : ""}
+            ${progressHtml}
+          </div>
+        `;
+
+        scheduleListEl.appendChild(row);
+      });
+    }
+
+    dayTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedDay = Number(btn.dataset.day);
+        renderSchedule();
+      });
+    });
+
+    jumpTodayBtn.addEventListener("click", () => {
+      selectedDay = getDefaultSchoolDay();
+      renderSchedule();
+    });
+
+    renderSchedule();
+    setInterval(renderSchedule, 15000);
+
+    /* =========================================================================
+       4. SECCIÓN 2 — NOTICIAS EN DIRECTO & REAL MADRID
+       ========================================================================= */
+    const newsGridEl = document.getElementById("news-grid");
+    const newsTimestampEl = document.getElementById("news-timestamp");
+    const newsTabBtns = document.querySelectorAll(".news-tab");
+    const refreshNewsBtn = document.getElementById("refresh-news-btn");
+
+    let activeNewsFilter = "all";
+    let cachedNews = { rm: [], top: [] };
+
+    const NEWS_SOURCES = {
+      rm: {
+        primary: "https://e00-marca.uecdn.es/rss/futbol/real-madrid.xml",
+        backup: "https://news.google.com/rss/search?q=Real+Madrid&hl=es&gl=ES&ceid=ES:es",
+        label: "Real Madrid"
+      },
+      top: {
+        primary: "https://www.20minutos.es/rss/",
+        backup: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+        label: "Actualidad"
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function extractImageFromHtml(html) {
+      if (!html) return "";
+      const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+      return match ? match[1] : "";
+    }
+
+    function formatRelativeTime(dateStr) {
+      const date = new Date(dateStr);
+      if (isNaN(date.getTime())) return "Reciente";
+      const diffMins = Math.floor((Date.now() - date.getTime()) / 60000);
+      if (diffMins < 2) return "Hace un momento";
+      if (diffMins < 60) return `Hace ${diffMins} min`;
+      const diffHours = Math.floor(diffMins / 60);
+      if (diffHours < 24) return `Hace ${diffHours} h`;
+      return date.toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+    }
+
+    async function fetchRssItems(rssUrl, categoryKey) {
+      // Intento 1: rss2json (rápido y devuelve JSON limpio con imágenes)
+      try {
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+        const res = await fetch(apiUrl);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
+            return data.items.slice(0, 6).map((item) => {
+              const enclosureImg =
+                item.enclosure && item.enclosure.link && /\.(jpg|jpeg|png|webp)/i.test(item.enclosure.link)
+                  ? item.enclosure.link
+                  : (item.enclosure && item.enclosure.type && item.enclosure.type.startsWith("image") ? item.enclosure.link : "");
+              const img =
+                item.thumbnail ||
+                enclosureImg ||
+                extractImageFromHtml(item.description) ||
+                extractImageFromHtml(item.content) ||
+                "";
+              return {
+                title: item.title || "Titular sin texto",
+                link: item.link || "#",
+                pubDate: item.pubDate || "",
+                image: img,
+                source: data.feed && data.feed.title ? data.feed.title.split(" - ")[0].slice(0, 26) : NEWS_SOURCES[categoryKey].label,
+                category: categoryKey
+              };
+            });
+          }
+        }
+      } catch (_) {}
+
+      // Intento 2: AllOrigins + XML Parser nativo como respaldo
+      try {
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
+        const res = await fetch(proxyUrl);
+        if (!res.ok) return [];
+        const xmlText = await res.text();
+        const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+        const nodes = Array.from(doc.querySelectorAll("item")).slice(0, 6);
+
+        return nodes.map((node) => {
+          const title = node.querySelector("title")?.textContent?.trim() || "Titular";
+          const link = node.querySelector("link")?.textContent?.trim() || "#";
+          const pubDate = node.querySelector("pubDate")?.textContent?.trim() || "";
+          const desc = node.querySelector("description")?.textContent || "";
+
+          const mediaContent = node.getElementsByTagName("media:content")[0]?.getAttribute("url") || "";
+          const mediaThumb = node.getElementsByTagName("media:thumbnail")[0]?.getAttribute("url") || "";
+          const enclosure = node.querySelector("enclosure")?.getAttribute("url") || "";
+          const img = mediaContent || mediaThumb || enclosure || extractImageFromHtml(desc) || "";
+
+          return {
+            title,
+            link,
+            pubDate,
+            image: img,
+            source: NEWS_SOURCES[categoryKey].label,
+            category: categoryKey
+          };
+        });
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function loadAllNews() {
+      newsGridEl.innerHTML = `<div class="news-loading">Cargando última hora del Real Madrid y actualidad...</div>`;
+
+      const [rmPrimary, topPrimary] = await Promise.all([
+        fetchRssItems(NEWS_SOURCES.rm.primary, "rm"),
+        fetchRssItems(NEWS_SOURCES.top.primary, "top")
+      ]);
+
+      const rmItems = rmPrimary.length ? rmPrimary : await fetchRssItems(NEWS_SOURCES.rm.backup, "rm");
+      const topItems = topPrimary.length ? topPrimary : await fetchRssItems(NEWS_SOURCES.top.backup, "top");
+
+      cachedNews = { rm: rmItems, top: topItems };
+      renderNews();
+
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      newsTimestampEl.textContent = `Actualizado a las ${hh}:${mm}`;
+    }
+
+    function renderNews() {
+      let itemsToShow = [];
+      if (activeNewsFilter === "rm") {
+        itemsToShow = cachedNews.rm.slice(0, 6);
+      } else if (activeNewsFilter === "top") {
+        itemsToShow = cachedNews.top.slice(0, 6);
+      } else {
+        // Portada mixta: intercalar 3 del Real Madrid y 3 de Actualidad Top
+        const rmSlice = cachedNews.rm.slice(0, 3);
+        const topSlice = cachedNews.top.slice(0, 3);
+        const maxLen = Math.max(rmSlice.length, topSlice.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (rmSlice[i]) itemsToShow.push(rmSlice[i]);
+          if (topSlice[i]) itemsToShow.push(topSlice[i]);
+        }
+      }
+
+      if (!itemsToShow.length) {
+        newsGridEl.innerHTML = `
+          <div class="news-loading">
+            No se pudieron cargar las noticias en este momento (puede que la red escolar esté limitando el feed).
+            Pulsa <strong>Actualizar</strong> para reintentar.
+          </div>
+        `;
+        return;
+      }
+
+      newsGridEl.innerHTML = "";
+
+      itemsToShow.forEach((item) => {
+        const card = document.createElement("a");
+        card.className = "news-card";
+        card.href = item.link;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+
+        const isRM = item.category === "rm";
+        const badgeText = isRM ? "⚽ Real Madrid" : "🗞️ Actualidad";
+        const fallbackLabel = isRM ? "REAL MADRID C.F." : "ÚLTIMA HORA";
+
+        const mediaHtml = item.image
+          ? `<img class="news-thumb" src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'news-thumb-fallback\\'>${fallbackLabel}</div>'" />`
+          : `<div class="news-thumb-fallback">${fallbackLabel}</div>`;
+
+        card.innerHTML = `
+          <div class="news-thumb-wrap">
+            ${mediaHtml}
+            <span class="news-category-badge ${isRM ? "rm" : ""}">${badgeText}</span>
+          </div>
+          <div class="news-body">
+            <h3 class="news-headline">${escapeHtml(item.title)}</h3>
+            <div class="news-meta">
+              <span>${escapeHtml(item.source)}</span>
+              <span>${formatRelativeTime(item.pubDate)}</span>
+            </div>
+          </div>
+        `;
+
+        newsGridEl.appendChild(card);
+      });
+    }
+
+    newsTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeNewsFilter = btn.dataset.newsFilter;
+        newsTabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        renderNews();
+      });
+    });
+
+    refreshNewsBtn.addEventListener("click", loadAllNews);
+
+    loadAllNews();
+    setInterval(loadAllNews, 15 * 60 * 1000);
+
+    /* =========================================================================
+       5. SECCIÓN 3 — GOOGLE CALENDAR (APPS SCRIPT) + TO-DO LIST (LOCALSTORAGE)
+       ========================================================================= */
+    const calendarContainerEl = document.getElementById("calendar-events-container");
+    const refreshCalendarBtn = document.getElementById("refresh-calendar-btn");
+
+    async function fetchGoogleCalendarEvents() {
+      const url = (GOOGLE_CALENDAR_SCRIPT_URL || "").trim();
+
+      if (!url || url === "PEGA_AQUI_TU_URL_DE_GOOGLE_APPS_SCRIPT") {
+        calendarContainerEl.innerHTML = `
+          <p class="calendar-placeholder">
+            Conexión lista para activar: pega tu URL de Google Apps Script en la variable
+            <code>GOOGLE_CALENDAR_SCRIPT_URL</code> dentro de <code>index.html</code> para ver aquí tus próximos exámenes de Google Calendar automáticamente.
+          </p>
+        `;
+        return;
+      }
+
+      calendarContainerEl.innerHTML = `<p class="calendar-placeholder">Sincronizando con Google Calendar...</p>`;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Respuesta no válida");
+        const events = await res.json();
+
+        if (!Array.isArray(events) || events.length === 0) {
+          calendarContainerEl.innerHTML = `<p class="calendar-placeholder">No hay exámenes ni eventos próximos en los siguientes 30 días.</p>`;
+          return;
+        }
+
+        calendarContainerEl.innerHTML = "";
+        events.slice(0, 5).forEach((ev) => {
+          const evDate = new Date(ev.start);
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          const targetDay = new Date(evDate);
+          targetDay.setHours(0, 0, 0, 0);
+          const diffDays = Math.round((targetDay - today) / (1000 * 60 * 60 * 24));
+
+          let countdown = "";
+          if (diffDays <= 0) countdown = "HOY";
+          else if (diffDays === 1) countdown = "MAÑANA";
+          else countdown = `EN ${diffDays} DÍAS`;
+
+          const isExam = /examen|control|prueba|test|entrega|recuperaci/i.test(ev.title || "");
+          const formattedDate = isNaN(evDate.getTime())
+            ? ""
+            : evDate.toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" });
+
+          const row = document.createElement("div");
+          row.className = "calendar-event-item";
+          row.innerHTML = `
+            <div class="event-title-wrap">
+              <span class="event-title">${escapeHtml(ev.title)}</span>
+              <span class="event-date">${formattedDate}</span>
+            </div>
+            <span class="event-tag ${isExam ? "exam" : ""}">${countdown}</span>
+          `;
+          calendarContainerEl.appendChild(row);
+        });
+      } catch (err) {
+        calendarContainerEl.innerHTML = `
+          <p class="calendar-placeholder">
+            No se pudo conectar con Google Calendar. Comprueba que tu Apps Script esté implementado como aplicación web con acceso "Cualquier persona".
+          </p>
+        `;
+      }
+    }
+
+    refreshCalendarBtn.addEventListener("click", fetchGoogleCalendarEvents);
+    fetchGoogleCalendarEvents();
+
+    // --- TO-DO LIST CON LOCALSTORAGE ---
+    const TODO_STORAGE_KEY = "madrid_student_chronicle_todos_v1";
+    const todoFormEl = document.getElementById("todo-form");
+    const todoInputEl = document.getElementById("todo-input");
+    const todoCategoryEl = document.getElementById("todo-category");
+    const todoDateEl = document.getElementById("todo-date");
+    const todoListEl = document.getElementById("todo-list");
+    const todoCounterEl = document.getElementById("todo-counter");
+    const clearDoneBtn = document.getElementById("clear-done-btn");
+    const todoFilterBtns = document.querySelectorAll(".filter-pill");
+
+    let currentTodoFilter = "all";
+    let todos = loadTodos();
+
+    function loadTodos() {
+      try {
+        const raw = localStorage.getItem(TODO_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveTodos() {
+      localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(todos));
+    }
+
+    function formatDueDate(isoDate) {
+      if (!isoDate) return "";
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const date = new Date(y, m - 1, d);
+      return date.toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+    }
+
+    function renderTodos() {
+      const pendingCount = todos.filter((t) => !t.done).length;
+      todoCounterEl.textContent = `${pendingCount} ${pendingCount === 1 ? "pendiente" : "pendientes"}`;
+
+      const filtered = todos.filter((t) => {
+        if (currentTodoFilter === "pending") return !t.done;
+        if (currentTodoFilter === "done") return t.done;
+        return true;
+      });
+
+      todoListEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        todoListEl.innerHTML = `
+          <li class="todo-empty">
+            ${currentTodoFilter === "done" ? "Todavía no has completado ninguna tarea." : "Lista despejada. Añade tus deberes o próximos exámenes arriba."}
+          </li>
+        `;
+        return;
+      }
+
+      filtered.forEach((todo) => {
+        const li = document.createElement("li");
+        li.className = `todo-item ${todo.done ? "done" : ""}`;
+
+        li.innerHTML = `
+          <div class="todo-left">
+            <input type="checkbox" class="todo-checkbox" ${todo.done ? "checked" : ""} aria-label="Marcar tarea" />
+            <div>
+              <div class="todo-text">${escapeHtml(todo.text)}</div>
+              <div class="todo-submeta">
+                <span class="todo-tag ${escapeHtml(todo.category)}">${escapeHtml(todo.category)}</span>
+                ${todo.due ? `<span class="todo-due">📅 ${formatDueDate(todo.due)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <button type="button" class="todo-delete" title="Borrar tarea" aria-label="Borrar tarea">×</button>
+        `;
+
+        li.querySelector(".todo-checkbox").addEventListener("change", () => {
+          todo.done = !todo.done;
+          saveTodos();
+          renderTodos();
+        });
+
+        li.querySelector(".todo-delete").addEventListener("click", () => {
+          todos = todos.filter((item) => item.id !== todo.id);
+          saveTodos();
+          renderTodos();
+        });
+
+        todoListEl.appendChild(li);
+      });
+    }
+
+    todoFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = todoInputEl.value.trim();
+      if (!text) return;
+
+      todos.unshift({
+        id: Date.now(),
+        text,
+        category: todoCategoryEl.value,
+        due: todoDateEl.value,
+        done: false
+      });
+
+      saveTodos();
+      todoInputEl.value = "";
+      todoDateEl.value = "";
+      renderTodos();
+    });
+
+    todoFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTodoFilter = btn.dataset.filter;
+        todoFilterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        renderTodos();
+      });
+    });
+
+    clearDoneBtn.addEventListener("click", () => {
+      todos = todos.filter((t) => !t.done);
+      saveTodos();
+      renderTodos();
+    });
+
+    renderTodos();
+
+    /* =========================================================================
+       6. CIERRE EDITORIAL — CITA / CONSEJO DE ESTUDIO DIARIO
+       ========================================================================= */
+    const EDITORIAL_QUOTES = [
+      { text: "No estudies solo para aprobar mañana; entiende las ideas de hoy y el examen será un trámite.", author: "Consejo Editorial · Técnica Feynman" },
+      { text: "Veinticinco minutos de concentración real sin el móvil cerca rinden más que dos horas mirando los apuntes a medias.", author: "Método Pomodoro" },
+      { text: "La excelencia no es un acto aislado, sino un hábito que se construye cada tarde.", author: "Aristóteles" },
+      { text: "Si puedes explicar un tema de Física o Historia en voz alta sin mirar el libro, ya lo dominas.", author: "Tip de Estudio · Recuerdo Activo" },
+      { text: "Repasa tus apuntes diez minutos el mismo día de clase: evitarás empezar de cero la noche antes del examen.", author: "Curva del Olvido · Ebbinghaus" },
+      { text: "Las grandes metas no se conquistan de golpe, sino completando el siguiente paso pequeño sin fallar.", author: "Nota del Editor" },
+      { text: "Antes de empezar una tarde de estudio, escribe las tres tareas más importantes y ataca primero la más difícil.", author: "Regla de las 3 Prioridades" },
+      { text: "Dormir bien consolida en tu memoria todo lo que estudiaste durante el día; trasnochar borra parte del esfuerzo.", author: "Ciencia del Aprendizaje" },
+      { text: "El orden en tu mesa y en tu agenda libera espacio en tu cabeza para pensar mejor.", author: "Manual del Estudiante" },
+      { text: "Equivocarse haciendo ejercicios en casa es la mejor vacuna para no equivocarse en el examen.", author: "Tip de Matemáticas y Ciencias" },
+      { text: "Hazte tus propias preguntas tipo examen mientras lees el tema; tu cerebro recuerda mucho mejor lo que intenta responder.", author: "Active Recall" },
+      { text: "La disciplina te lleva a donde la motivación no siempre llega.", author: "Editorial Diaria" },
+      { text: "Divide cualquier trabajo largo en bloques de 20 minutos; empezar siempre cuesta diez veces más que continuar.", author: "Regla de los 5 Minutos" },
+      { text: "Subraya menos y resume más con tus propias palabras: el subrayado pasivo engaña a la vista.", author: "Tip de Estudio" },
+      { text: "Cada problema difícil que resuelves hoy entrena tu mente para proyectos mucho más grandes mañana.", author: "Nota del Editor" },
+      { text: "Alternar asignaturas distintas durante la tarde mantiene el cerebro despierto y mejora la retención.", author: "Práctica Intercalada" },
+      { text: "La curiosidad convierte estudiar por obligación en aprender por ventaja propia.", author: "Editorial Diaria" },
+      { text: "Revisa tu agenda antes de cerrar la mochila: cinco minutos de previsión ahorran una semana de prisas.", author: "Hábito Diario" }
+    ];
+
+    const dailyQuoteEl = document.getElementById("daily-quote");
+    const dailyQuoteAuthorEl = document.getElementById("daily-quote-author");
+    const nextQuoteBtn = document.getElementById("next-quote-btn");
+
+    let quoteIndex = getDayOfYear(new Date()) % EDITORIAL_QUOTES.length;
+
+    function renderQuote() {
+      const q = EDITORIAL_QUOTES[quoteIndex];
+      dailyQuoteEl.textContent = `“${q.text}”`;
+      dailyQuoteAuthorEl.textContent = `— ${q.author}`;
+    }
+
+    nextQuoteBtn.addEventListener("click", () => {
+      quoteIndex = (quoteIndex + 1) % EDITORIAL_QUOTES.length;
+      renderQuote();
+    });
+
+    renderQuote();
+  </script>
+</body>
+</html>
