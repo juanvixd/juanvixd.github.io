@@ -26,6 +26,7 @@
       --crimson: #B91C1C;
       --crimson-bg: #FEF2F2;
       --forest: #1E5631;
+      --indigo-vintage: #312E81;
       --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.06);
       --shadow-md: 0 6px 18px rgba(28, 25, 23, 0.09);
       --radius: 4px;
@@ -211,7 +212,7 @@
     /* ================= LAYOUT PRINCIPAL ================= */
     .editorial-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr);
       gap: 24px;
       align-items: start;
       margin-bottom: 28px;
@@ -373,7 +374,6 @@
       opacity: 0.62;
     }
 
-    /* Resaltado dorado activo "AHORA MISMO" */
     .slot-item.is-now {
       background: var(--gold-bg);
       border: 2px solid var(--gold-bright);
@@ -476,12 +476,12 @@
       white-space: nowrap;
     }
 
-    /* ================= SECCIÓN 3: CALENDAR & TO-DO ================= */
+    /* ================= SECCIÓN 3: CALENDAR EN VIVO + MINI CALENDARIO + TO-DO ================= */
     .quick-links {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .quick-link-btn {
@@ -493,8 +493,8 @@
       background: var(--paper);
       border: 1px solid var(--border);
       color: var(--ink);
-      padding: 8px 10px;
-      font-size: 0.78rem;
+      padding: 7px 10px;
+      font-size: 0.77rem;
       font-weight: 600;
       transition: all 0.18s ease;
     }
@@ -507,16 +507,17 @@
     .calendar-box {
       border: 1px solid var(--border);
       background: var(--paper);
-      padding: 12px 14px;
-      margin-bottom: 18px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
     }
 
     .calendar-box-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
       border-bottom: 1px solid var(--border-soft);
     }
 
@@ -528,6 +529,137 @@
       color: var(--ink);
     }
 
+    /* Mini Calendario Mensual Integrado */
+    .mini-cal-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .mini-cal-month {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      color: var(--ink);
+    }
+
+    .mini-cal-btn {
+      background: var(--paper-card);
+      border: 1px solid var(--border-soft);
+      color: var(--ink);
+      width: 26px;
+      height: 24px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .mini-cal-btn:hover {
+      background: var(--ink);
+      color: var(--paper-card);
+      border-color: var(--ink);
+    }
+
+    .mini-cal-weekdays,
+    .mini-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+
+    .mini-cal-weekdays {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .mini-cal-day {
+      background: var(--paper-card);
+      border: 1px solid transparent;
+      padding: 5px 2px 7px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-cal-day:hover {
+      border-color: var(--border);
+    }
+
+    .mini-cal-day.is-empty {
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .mini-cal-day.is-today {
+      border-color: var(--gold);
+      background: var(--gold-bg);
+      font-weight: 700;
+    }
+
+    .mini-cal-day.is-selected {
+      background: var(--ink);
+      color: var(--paper-card);
+      border-color: var(--ink);
+      font-weight: 700;
+    }
+
+    .mini-cal-dots {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 2px;
+    }
+
+    .cal-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .cal-dot.exam {
+      background: var(--crimson);
+    }
+
+    .cal-dot.todo {
+      background: #1D4ED8;
+    }
+
+    .mini-cal-day.is-selected .cal-dot {
+      background: var(--gold-bright);
+    }
+
+    .calendar-events-divider {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 11px 0 6px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
     .calendar-event-item {
       display: flex;
       justify-content: space-between;
@@ -535,7 +667,7 @@
       gap: 10px;
       padding: 7px 0;
       border-bottom: 1px dotted var(--border-soft);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     .calendar-event-item:last-child {
@@ -554,12 +686,12 @@
     }
 
     .event-date {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--ink-muted);
     }
 
     .event-tag {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -576,7 +708,7 @@
     }
 
     .calendar-placeholder {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--ink-soft);
       line-height: 1.45;
     }
@@ -584,7 +716,7 @@
     .calendar-placeholder code {
       background: var(--paper-muted);
       padding: 1px 5px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       border: 1px solid var(--border-soft);
     }
 
@@ -684,7 +816,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 360px;
+      max-height: 290px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -797,12 +929,12 @@
 
     .todo-empty {
       text-align: center;
-      padding: 22px 12px;
+      padding: 20px 12px;
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       color: var(--ink-muted);
       border: 1px dashed var(--border-soft);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     /* ================= SECCIÓN 2: NOTICIAS EN DIRECTO ================= */
@@ -951,6 +1083,16 @@
     .news-category-badge.rm {
       background: #1B365D;
       border-left: 3px solid var(--gold-bright);
+    }
+
+    .news-category-badge.gaming {
+      background: var(--indigo-vintage);
+      border-left: 3px solid #A78BFA;
+    }
+
+    .news-category-badge.tech {
+      background: var(--forest);
+      border-left: 3px solid #6EE7B7;
     }
 
     .news-body {
@@ -1117,7 +1259,7 @@
 
         <div>
           <h1 class="masthead-title">The Madrid Student Chronicle</h1>
-          <p class="masthead-subtitle">Horario inteligente, actualidad, Real Madrid y agenda diaria</p>
+          <p class="masthead-subtitle">Horario inteligente, actualidad, Real Madrid, gaming y agenda diaria</p>
         </div>
 
         <div class="ear-box right">
@@ -1131,7 +1273,7 @@
       </div>
     </header>
 
-    <!-- ================= FILA PRINCIPAL: HORARIO + AGENDA ================= -->
+    <!-- ================= FILA PRINCIPAL: HORARIO + CALENDARIO Y AGENDA ================= -->
     <main class="editorial-grid">
 
       <!-- SECCIÓN 1: MI HORARIO INTELIGENTE -->
@@ -1159,12 +1301,12 @@
         <div id="schedule-list" class="schedule-list"></div>
       </section>
 
-      <!-- SECCIÓN 3: AGENDA, EXÁMENES (CALENDAR) Y TO-DO LIST -->
-      <section class="section-card reveal reveal-delay-2" aria-label="Tareas y Google Calendar">
+      <!-- SECCIÓN 3: CALENDARIO EN VIVO, EXÁMENES Y TO-DO LIST -->
+      <section class="section-card reveal reveal-delay-2" aria-label="Calendario y Tareas">
         <div class="section-header">
           <div>
             <span class="section-kicker">Sección III · Organización personal</span>
-            <h2 class="section-title">Exámenes y Tareas</h2>
+            <h2 class="section-title">Calendario &amp; Tareas</h2>
           </div>
           <span id="todo-counter" style="font-size:0.78rem;font-weight:600;color:var(--ink-soft);">0 pendientes</span>
         </div>
@@ -1179,12 +1321,29 @@
           </a>
         </div>
 
-        <!-- Bloque conectado a Google Calendar via Apps Script -->
+        <!-- Calendario mensual integrado + Eventos de Google Calendar -->
         <div class="calendar-box">
           <div class="calendar-box-header">
-            <span class="calendar-box-title">📌 Próximos Exámenes y Eventos</span>
+            <span class="calendar-box-title">📌 Mi Calendario &amp; Próximos Exámenes</span>
             <button type="button" id="refresh-calendar-btn" class="btn-mini">Sincronizar</button>
           </div>
+
+          <div class="mini-cal-nav">
+            <button type="button" id="cal-prev-btn" class="mini-cal-btn" aria-label="Mes anterior">‹</button>
+            <span id="mini-cal-month" class="mini-cal-month">Mes</span>
+            <button type="button" id="cal-next-btn" class="mini-cal-btn" aria-label="Mes siguiente">›</button>
+          </div>
+
+          <div class="mini-cal-weekdays">
+            <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div id="mini-cal-grid" class="mini-cal-grid"></div>
+
+          <div class="calendar-events-divider">
+            <span id="calendar-list-label">Próximos eventos</span>
+            <button type="button" id="cal-reset-day-btn" class="btn-mini" style="display:none;">Ver próximos</button>
+          </div>
+
           <div id="calendar-events-container">
             <p class="calendar-placeholder">Cargando eventos...</p>
           </div>
@@ -1227,12 +1386,12 @@
       </section>
     </main>
 
-    <!-- ================= SECCIÓN 2: NOTICIAS EN DIRECTO Y REAL MADRID ================= -->
-    <section class="section-card news-section reveal reveal-delay-3" aria-label="Noticias en Directo y Real Madrid">
+    <!-- ================= SECCIÓN 2: NOTICIAS EN DIRECTO, REAL MADRID Y GAMING & TECH ================= -->
+    <section class="section-card news-section reveal reveal-delay-3" aria-label="Noticias en Directo">
       <div class="section-header">
         <div>
-          <span class="section-kicker">Sección II · Teletipo y portada deportiva</span>
-          <h2 class="section-title">Noticias en Directo &amp; Real Madrid</h2>
+          <span class="section-kicker">Sección II · Teletipo, deporte y cultura geek</span>
+          <h2 class="section-title">Noticias en Directo, Real Madrid &amp; Gaming</h2>
         </div>
         <span class="live-pill"><span class="live-dot">●</span> EN DIRECTO</span>
       </div>
@@ -1242,6 +1401,7 @@
           <button type="button" class="news-tab active" data-news-filter="all">Portada Mixta</button>
           <button type="button" class="news-tab" data-news-filter="rm">⚽ Real Madrid</button>
           <button type="button" class="news-tab" data-news-filter="top">🗞️ Actualidad Top</button>
+          <button type="button" class="news-tab" data-news-filter="gaming">🎮 Gaming &amp; Tech</button>
         </div>
         <div class="news-updated">
           <span id="news-timestamp">Actualizando noticias...</span>
@@ -1273,7 +1433,31 @@
     /* =========================================================================
        CONFIGURACIÓN PRINCIPAL (PEGA AQUÍ TU URL DE GOOGLE APPS SCRIPT)
        ========================================================================= */
-    const GOOGLE_CALENDAR_SCRIPT_URL = "PEGA_AQUI_TU_URL_DE_GOOGLE_APPS_SCRIPT";
+    const GOOGLE_CALENDAR_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbymc90DDSHTUBKvme91wiTDvbrfAPtVXPP6IQ7343US13YJrYzBrYsrmGp5kZ8X-Dwjjg/exec";
+
+    /* =========================================================================
+       UTILIDADES GENERALES
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toLocalDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      return Math.floor((date - start) / (1000 * 60 * 60 * 24));
+    }
 
     /* =========================================================================
        1. RELOJ EN VIVO, FECHA EN ESPAÑOL Y NÚMERO DE EDICIÓN
@@ -1282,15 +1466,8 @@
     const liveClockEl = document.getElementById("live-clock");
     const editionNumberEl = document.getElementById("edition-number");
 
-    function getDayOfYear(date) {
-      const start = new Date(date.getFullYear(), 0, 0);
-      const diff = date - start;
-      return Math.floor(diff / (1000 * 60 * 60 * 24));
-    }
-
     function updateClockAndDate() {
       const now = new Date();
-
       const dateStr = now.toLocaleDateString("es-ES", {
         weekday: "long",
         day: "numeric",
@@ -1359,7 +1536,7 @@
         weatherIconEl.textContent = icon;
         weatherTempEl.textContent = `${temp}°C`;
         weatherDescEl.textContent = `${label} · Sensación ${feels}°C`;
-      } catch (err) {
+      } catch (_) {
         weatherIconEl.textContent = "🌡️";
         weatherTempEl.textContent = "--°C";
         weatherDescEl.textContent = "Sin conexión meteorológica";
@@ -1458,18 +1635,16 @@
 
     function renderSchedule() {
       const now = new Date();
-      const todayNum = now.getDay(); // 0=Dom, 1=Lun ... 5=Vie, 6=Sab
+      const todayNum = now.getDay();
       const nowMinutes = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
       const isViewingToday = todayNum === selectedDay;
 
-      // Actualizar pestañas
       dayTabBtns.forEach((btn) => {
         const d = Number(btn.dataset.day);
         btn.classList.toggle("active", d === selectedDay);
         btn.classList.toggle("is-today", d === todayNum);
       });
 
-      // Barra de estado inteligente (siempre referida a hoy real)
       if (todayNum >= 1 && todayNum <= 5) {
         const todaySlots = SCHEDULE[todayNum].slots;
         const activeSlot = todaySlots.find((s) => {
@@ -1503,7 +1678,6 @@
         `;
       }
 
-      // Renderizar filas del día seleccionado
       const slots = SCHEDULE[selectedDay].slots;
       scheduleListEl.innerHTML = "";
 
@@ -1567,7 +1741,7 @@
     setInterval(renderSchedule, 15000);
 
     /* =========================================================================
-       4. SECCIÓN 2 — NOTICIAS EN DIRECTO & REAL MADRID
+       4. SECCIÓN 2 — NOTICIAS EN DIRECTO (REAL MADRID + ACTUALIDAD + GAMING & TECH)
        ========================================================================= */
     const newsGridEl = document.getElementById("news-grid");
     const newsTimestampEl = document.getElementById("news-timestamp");
@@ -1575,7 +1749,7 @@
     const refreshNewsBtn = document.getElementById("refresh-news-btn");
 
     let activeNewsFilter = "all";
-    let cachedNews = { rm: [], top: [] };
+    let cachedNews = { rm: [], top: [], gaming: [] };
 
     const NEWS_SOURCES = {
       rm: {
@@ -1587,17 +1761,18 @@
         primary: "https://www.20minutos.es/rss/",
         backup: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
         label: "Actualidad"
+      },
+      gaming: {
+        primary: "https://www.vidaextra.com/index.xml",
+        backup: "https://vandal.elespanol.com/xml.cgi",
+        label: "Videojuegos"
+      },
+      tech: {
+        primary: "https://www.xataka.com/index.xml",
+        backup: "https://news.google.com/rss/search?q=videojuegos+OR+tecnologia+OR+gadgets&hl=es&gl=ES&ceid=ES:es",
+        label: "Tech & Gadgets"
       }
     };
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
 
     function extractImageFromHtml(html) {
       if (!html) return "";
@@ -1617,7 +1792,7 @@
     }
 
     async function fetchRssItems(rssUrl, categoryKey) {
-      // Intento 1: rss2json (rápido y devuelve JSON limpio con imágenes)
+      // Intento 1: rss2json
       try {
         const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
         const res = await fetch(apiUrl);
@@ -1648,7 +1823,7 @@
         }
       } catch (_) {}
 
-      // Intento 2: AllOrigins + XML Parser nativo como respaldo
+      // Intento 2: AllOrigins + XML Parser nativo
       try {
         const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
         const res = await fetch(proxyUrl);
@@ -1683,17 +1858,29 @@
     }
 
     async function loadAllNews() {
-      newsGridEl.innerHTML = `<div class="news-loading">Cargando última hora del Real Madrid y actualidad...</div>`;
+      newsGridEl.innerHTML = `<div class="news-loading">Cargando última hora de Real Madrid, actualidad y Gaming &amp; Tech...</div>`;
 
-      const [rmPrimary, topPrimary] = await Promise.all([
+      const [rmPrimary, topPrimary, gamingPrimary, techPrimary] = await Promise.all([
         fetchRssItems(NEWS_SOURCES.rm.primary, "rm"),
-        fetchRssItems(NEWS_SOURCES.top.primary, "top")
+        fetchRssItems(NEWS_SOURCES.top.primary, "top"),
+        fetchRssItems(NEWS_SOURCES.gaming.primary, "gaming"),
+        fetchRssItems(NEWS_SOURCES.tech.primary, "tech")
       ]);
 
       const rmItems = rmPrimary.length ? rmPrimary : await fetchRssItems(NEWS_SOURCES.rm.backup, "rm");
       const topItems = topPrimary.length ? topPrimary : await fetchRssItems(NEWS_SOURCES.top.backup, "top");
+      const gamingItems = gamingPrimary.length ? gamingPrimary : await fetchRssItems(NEWS_SOURCES.gaming.backup, "gaming");
+      const techItems = techPrimary.length ? techPrimary : await fetchRssItems(NEWS_SOURCES.tech.backup, "tech");
 
-      cachedNews = { rm: rmItems, top: topItems };
+      // Mezclar 3 de Videojuegos + 3 de Tech & Gadgets para la pestaña Gaming & Tech
+      const combinedGeek = [];
+      const maxGeek = Math.max(gamingItems.length, techItems.length);
+      for (let i = 0; i < maxGeek && combinedGeek.length < 6; i++) {
+        if (gamingItems[i]) combinedGeek.push(gamingItems[i]);
+        if (techItems[i] && combinedGeek.length < 6) combinedGeek.push(techItems[i]);
+      }
+
+      cachedNews = { rm: rmItems, top: topItems, gaming: combinedGeek };
       renderNews();
 
       const now = new Date();
@@ -1708,8 +1895,10 @@
         itemsToShow = cachedNews.rm.slice(0, 6);
       } else if (activeNewsFilter === "top") {
         itemsToShow = cachedNews.top.slice(0, 6);
+      } else if (activeNewsFilter === "gaming") {
+        itemsToShow = cachedNews.gaming.slice(0, 6);
       } else {
-        // Portada mixta: intercalar 3 del Real Madrid y 3 de Actualidad Top
+        // Portada mixta: mantiene Real Madrid y Actualidad Top
         const rmSlice = cachedNews.rm.slice(0, 3);
         const topSlice = cachedNews.top.slice(0, 3);
         const maxLen = Math.max(rmSlice.length, topSlice.length);
@@ -1738,9 +1927,23 @@
         card.target = "_blank";
         card.rel = "noopener noreferrer";
 
-        const isRM = item.category === "rm";
-        const badgeText = isRM ? "⚽ Real Madrid" : "🗞️ Actualidad";
-        const fallbackLabel = isRM ? "REAL MADRID C.F." : "ÚLTIMA HORA";
+        let badgeClass = "";
+        let badgeText = "🗞️ Actualidad";
+        let fallbackLabel = "ÚLTIMA HORA";
+
+        if (item.category === "rm") {
+          badgeClass = "rm";
+          badgeText = "⚽ Real Madrid";
+          fallbackLabel = "REAL MADRID C.F.";
+        } else if (item.category === "gaming") {
+          badgeClass = "gaming";
+          badgeText = "🎮 Videojuegos";
+          fallbackLabel = "GAMING NEWS";
+        } else if (item.category === "tech") {
+          badgeClass = "tech";
+          badgeText = "⚡ Tech & Maker";
+          fallbackLabel = "TECNOLOGÍA";
+        }
 
         const mediaHtml = item.image
           ? `<img class="news-thumb" src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'news-thumb-fallback\\'>${fallbackLabel}</div>'" />`
@@ -1749,7 +1952,7 @@
         card.innerHTML = `
           <div class="news-thumb-wrap">
             ${mediaHtml}
-            <span class="news-category-badge ${isRM ? "rm" : ""}">${badgeText}</span>
+            <span class="news-category-badge ${badgeClass}">${badgeText}</span>
           </div>
           <div class="news-body">
             <h3 class="news-headline">${escapeHtml(item.title)}</h3>
@@ -1778,79 +1981,17 @@
     setInterval(loadAllNews, 15 * 60 * 1000);
 
     /* =========================================================================
-       5. SECCIÓN 3 — GOOGLE CALENDAR (APPS SCRIPT) + TO-DO LIST (LOCALSTORAGE)
+       5. SECCIÓN 3 — MINI CALENDARIO + GOOGLE CALENDAR (APPS SCRIPT) + TO-DO
        ========================================================================= */
     const calendarContainerEl = document.getElementById("calendar-events-container");
     const refreshCalendarBtn = document.getElementById("refresh-calendar-btn");
+    const miniCalMonthEl = document.getElementById("mini-cal-month");
+    const miniCalGridEl = document.getElementById("mini-cal-grid");
+    const calPrevBtn = document.getElementById("cal-prev-btn");
+    const calNextBtn = document.getElementById("cal-next-btn");
+    const calListLabelEl = document.getElementById("calendar-list-label");
+    const calResetDayBtn = document.getElementById("cal-reset-day-btn");
 
-    async function fetchGoogleCalendarEvents() {
-      const url = (GOOGLE_CALENDAR_SCRIPT_URL || "").trim();
-
-      if (!url || url === "PEGA_AQUI_TU_URL_DE_GOOGLE_APPS_SCRIPT") {
-        calendarContainerEl.innerHTML = `
-          <p class="calendar-placeholder">
-            Conexión lista para activar: pega tu URL de Google Apps Script en la variable
-            <code>GOOGLE_CALENDAR_SCRIPT_URL</code> dentro de <code>index.html</code> para ver aquí tus próximos exámenes de Google Calendar automáticamente.
-          </p>
-        `;
-        return;
-      }
-
-      calendarContainerEl.innerHTML = `<p class="calendar-placeholder">Sincronizando con Google Calendar...</p>`;
-
-      try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("Respuesta no válida");
-        const events = await res.json();
-
-        if (!Array.isArray(events) || events.length === 0) {
-          calendarContainerEl.innerHTML = `<p class="calendar-placeholder">No hay exámenes ni eventos próximos en los siguientes 30 días.</p>`;
-          return;
-        }
-
-        calendarContainerEl.innerHTML = "";
-        events.slice(0, 5).forEach((ev) => {
-          const evDate = new Date(ev.start);
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          const targetDay = new Date(evDate);
-          targetDay.setHours(0, 0, 0, 0);
-          const diffDays = Math.round((targetDay - today) / (1000 * 60 * 60 * 24));
-
-          let countdown = "";
-          if (diffDays <= 0) countdown = "HOY";
-          else if (diffDays === 1) countdown = "MAÑANA";
-          else countdown = `EN ${diffDays} DÍAS`;
-
-          const isExam = /examen|control|prueba|test|entrega|recuperaci/i.test(ev.title || "");
-          const formattedDate = isNaN(evDate.getTime())
-            ? ""
-            : evDate.toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" });
-
-          const row = document.createElement("div");
-          row.className = "calendar-event-item";
-          row.innerHTML = `
-            <div class="event-title-wrap">
-              <span class="event-title">${escapeHtml(ev.title)}</span>
-              <span class="event-date">${formattedDate}</span>
-            </div>
-            <span class="event-tag ${isExam ? "exam" : ""}">${countdown}</span>
-          `;
-          calendarContainerEl.appendChild(row);
-        });
-      } catch (err) {
-        calendarContainerEl.innerHTML = `
-          <p class="calendar-placeholder">
-            No se pudo conectar con Google Calendar. Comprueba que tu Apps Script esté implementado como aplicación web con acceso "Cualquier persona".
-          </p>
-        `;
-      }
-    }
-
-    refreshCalendarBtn.addEventListener("click", fetchGoogleCalendarEvents);
-    fetchGoogleCalendarEvents();
-
-    // --- TO-DO LIST CON LOCALSTORAGE ---
     const TODO_STORAGE_KEY = "madrid_student_chronicle_todos_v1";
     const todoFormEl = document.getElementById("todo-form");
     const todoInputEl = document.getElementById("todo-input");
@@ -1863,6 +2004,13 @@
 
     let currentTodoFilter = "all";
     let todos = loadTodos();
+    let calendarEvents = [];
+    let calendarState = "idle"; // idle | unconfigured | loading | ok | error
+
+    const todayNow = new Date();
+    let calViewYear = todayNow.getFullYear();
+    let calViewMonth = todayNow.getMonth();
+    let selectedCalDateKey = null;
 
     function loadTodos() {
       try {
@@ -1877,11 +2025,267 @@
       localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(todos));
     }
 
+    function isExamTitle(text) {
+      return /examen|control|prueba|test|entrega|recuperaci/i.test(text || "");
+    }
+
+    function buildDayMarkersMap() {
+      const map = {};
+      const ensure = (k) => {
+        if (!map[k]) map[k] = { cal: false, exam: false, todo: false };
+      };
+
+      calendarEvents.forEach((ev) => {
+        const d = new Date(ev.start);
+        if (isNaN(d.getTime())) return;
+        const key = toLocalDateKey(d);
+        ensure(key);
+        if (isExamTitle(ev.title)) map[key].exam = true;
+        else map[key].cal = true;
+      });
+
+      todos.forEach((t) => {
+        if (!t.due || t.done) return;
+        ensure(t.due);
+        if (t.category === "Examen") map[t.due].exam = true;
+        else map[t.due].todo = true;
+      });
+
+      return map;
+    }
+
+    function renderMiniCalendar() {
+      const monthDate = new Date(calViewYear, calViewMonth, 1);
+      const monthName = monthDate.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+      miniCalMonthEl.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+      const firstWeekday = (monthDate.getDay() + 6) % 7; // Lunes=0 ... Domingo=6
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const todayKey = toLocalDateKey(new Date());
+      const markers = buildDayMarkersMap();
+
+      miniCalGridEl.innerHTML = "";
+
+      for (let i = 0; i < firstWeekday; i++) {
+        const empty = document.createElement("div");
+        empty.className = "mini-cal-day is-empty";
+        miniCalGridEl.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(calViewYear, calViewMonth, day);
+        const key = toLocalDateKey(cellDate);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-cal-day";
+        if (key === todayKey) btn.classList.add("is-today");
+        if (key === selectedCalDateKey) btn.classList.add("is-selected");
+
+        let dotsHtml = "";
+        if (markers[key]) {
+          dotsHtml = `<span class="mini-cal-dots">`;
+          if (markers[key].exam) dotsHtml += `<span class="cal-dot exam"></span>`;
+          if (markers[key].cal) dotsHtml += `<span class="cal-dot"></span>`;
+          if (markers[key].todo) dotsHtml += `<span class="cal-dot todo"></span>`;
+          dotsHtml += `</span>`;
+        }
+
+        btn.innerHTML = `${day}${dotsHtml}`;
+        btn.addEventListener("click", () => {
+          selectedCalDateKey = selectedCalDateKey === key ? null : key;
+          renderMiniCalendar();
+          renderCalendarEventsList();
+        });
+
+        miniCalGridEl.appendChild(btn);
+      }
+    }
+
+    function renderCalendarEventsList() {
+      if (selectedCalDateKey) {
+        const [y, m, d] = selectedCalDateKey.split("-").map(Number);
+        const labelDate = new Date(y, m - 1, d).toLocaleDateString("es-ES", {
+          weekday: "short",
+          day: "numeric",
+          month: "short"
+        });
+        calListLabelEl.textContent = `Eventos del ${labelDate}`;
+        calResetDayBtn.style.display = "inline-block";
+
+        const dayCalEvents = calendarEvents.filter((ev) => {
+          const dt = new Date(ev.start);
+          return !isNaN(dt.getTime()) && toLocalDateKey(dt) === selectedCalDateKey;
+        });
+
+        const dayTodos = todos.filter((t) => t.due === selectedCalDateKey && !t.done);
+
+        if (dayCalEvents.length === 0 && dayTodos.length === 0) {
+          calendarContainerEl.innerHTML = `<p class="calendar-placeholder">Día libre: no tienes exámenes ni tareas guardadas para esta fecha.</p>`;
+          return;
+        }
+
+        calendarContainerEl.innerHTML = "";
+        dayCalEvents.forEach((ev) => {
+          const dt = new Date(ev.start);
+          const timeStr = ev.allDay
+            ? "Todo el día"
+            : dt.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+          const exam = isExamTitle(ev.title);
+          const row = document.createElement("div");
+          row.className = "calendar-event-item";
+          row.innerHTML = `
+            <div class="event-title-wrap">
+              <span class="event-title">${escapeHtml(ev.title)}</span>
+              <span class="event-date">📅 Google Calendar · ${timeStr}</span>
+            </div>
+            <span class="event-tag ${exam ? "exam" : ""}">${exam ? "EXAMEN" : "EVENTO"}</span>
+          `;
+          calendarContainerEl.appendChild(row);
+        });
+
+        dayTodos.forEach((t) => {
+          const exam = t.category === "Examen";
+          const row = document.createElement("div");
+          row.className = "calendar-event-item";
+          row.innerHTML = `
+            <div class="event-title-wrap">
+              <span class="event-title">${escapeHtml(t.text)}</span>
+              <span class="event-date">📝 Tu lista · ${escapeHtml(t.category)}</span>
+            </div>
+            <span class="event-tag ${exam ? "exam" : ""}">TAREA</span>
+          `;
+          calendarContainerEl.appendChild(row);
+        });
+        return;
+      }
+
+      // Vista por defecto: Próximos eventos de Google Calendar
+      calListLabelEl.textContent = "Próximos eventos (Google Calendar)";
+      calResetDayBtn.style.display = "none";
+
+      if (calendarState === "unconfigured") {
+        calendarContainerEl.innerHTML = `
+          <p class="calendar-placeholder">
+            Listo para conectar: pega tu enlace <code>/exec</code> de Google Apps Script en
+            <code>GOOGLE_CALENDAR_SCRIPT_URL</code> dentro de <code>index.html</code> y todos tus exámenes aparecerán marcados aquí arriba y en esta lista.
+          </p>
+        `;
+        return;
+      }
+
+      if (calendarState === "loading") {
+        calendarContainerEl.innerHTML = `<p class="calendar-placeholder">Sincronizando con Google Calendar...</p>`;
+        return;
+      }
+
+      if (calendarState === "error") {
+        calendarContainerEl.innerHTML = `
+          <p class="calendar-placeholder">
+            No se pudo conectar con Google Calendar. Revisa que tu Apps Script esté implementado como Aplicación web con acceso <strong>Cualquier persona</strong>.
+          </p>
+        `;
+        return;
+      }
+
+      if (!calendarEvents.length) {
+        calendarContainerEl.innerHTML = `<p class="calendar-placeholder">No hay exámenes ni eventos próximos en los siguientes 60 días.</p>`;
+        return;
+      }
+
+      calendarContainerEl.innerHTML = "";
+      calendarEvents.slice(0, 6).forEach((ev) => {
+        const evDate = new Date(ev.start);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const targetDay = new Date(evDate);
+        targetDay.setHours(0, 0, 0, 0);
+        const diffDays = Math.round((targetDay - today) / (1000 * 60 * 60 * 24));
+
+        let countdown = "";
+        if (diffDays <= 0) countdown = "HOY";
+        else if (diffDays === 1) countdown = "MAÑANA";
+        else countdown = `EN ${diffDays} DÍAS`;
+
+        const exam = isExamTitle(ev.title);
+        const formattedDate = isNaN(evDate.getTime())
+          ? ""
+          : evDate.toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" });
+        const timePart = ev.allDay || isNaN(evDate.getTime())
+          ? ""
+          : ` · ${evDate.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}`;
+
+        const row = document.createElement("div");
+        row.className = "calendar-event-item";
+        row.innerHTML = `
+          <div class="event-title-wrap">
+            <span class="event-title">${escapeHtml(ev.title)}</span>
+            <span class="event-date">${formattedDate}${timePart}</span>
+          </div>
+          <span class="event-tag ${exam ? "exam" : ""}">${countdown}</span>
+        `;
+        calendarContainerEl.appendChild(row);
+      });
+    }
+
+    async function fetchGoogleCalendarEvents() {
+      const url = (GOOGLE_CALENDAR_SCRIPT_URL || "").trim();
+
+      if (!url || url === "PEGA_AQUI_TU_URL_DE_GOOGLE_APPS_SCRIPT") {
+        calendarState = "unconfigured";
+        calendarEvents = [];
+        renderMiniCalendar();
+        renderCalendarEventsList();
+        return;
+      }
+
+      calendarState = "loading";
+      renderCalendarEventsList();
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Respuesta no válida");
+        const events = await res.json();
+        calendarEvents = Array.isArray(events) ? events : [];
+        calendarState = "ok";
+      } catch (_) {
+        calendarState = "error";
+      }
+
+      renderMiniCalendar();
+      renderCalendarEventsList();
+    }
+
+    calPrevBtn.addEventListener("click", () => {
+      calViewMonth--;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      }
+      renderMiniCalendar();
+    });
+
+    calNextBtn.addEventListener("click", () => {
+      calViewMonth++;
+      if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderMiniCalendar();
+    });
+
+    calResetDayBtn.addEventListener("click", () => {
+      selectedCalDateKey = null;
+      renderMiniCalendar();
+      renderCalendarEventsList();
+    });
+
+    refreshCalendarBtn.addEventListener("click", fetchGoogleCalendarEvents);
+
+    // --- TO-DO LIST ---
     function formatDueDate(isoDate) {
       if (!isoDate) return "";
       const [y, m, d] = isoDate.split("-").map(Number);
-      const date = new Date(y, m - 1, d);
-      return date.toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+      return new Date(y, m - 1, d).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
     }
 
     function renderTodos() {
@@ -1902,41 +2306,43 @@
             ${currentTodoFilter === "done" ? "Todavía no has completado ninguna tarea." : "Lista despejada. Añade tus deberes o próximos exámenes arriba."}
           </li>
         `;
-        return;
-      }
+      } else {
+        filtered.forEach((todo) => {
+          const li = document.createElement("li");
+          li.className = `todo-item ${todo.done ? "done" : ""}`;
 
-      filtered.forEach((todo) => {
-        const li = document.createElement("li");
-        li.className = `todo-item ${todo.done ? "done" : ""}`;
-
-        li.innerHTML = `
-          <div class="todo-left">
-            <input type="checkbox" class="todo-checkbox" ${todo.done ? "checked" : ""} aria-label="Marcar tarea" />
-            <div>
-              <div class="todo-text">${escapeHtml(todo.text)}</div>
-              <div class="todo-submeta">
-                <span class="todo-tag ${escapeHtml(todo.category)}">${escapeHtml(todo.category)}</span>
-                ${todo.due ? `<span class="todo-due">📅 ${formatDueDate(todo.due)}</span>` : ""}
+          li.innerHTML = `
+            <div class="todo-left">
+              <input type="checkbox" class="todo-checkbox" ${todo.done ? "checked" : ""} aria-label="Marcar tarea" />
+              <div>
+                <div class="todo-text">${escapeHtml(todo.text)}</div>
+                <div class="todo-submeta">
+                  <span class="todo-tag ${escapeHtml(todo.category)}">${escapeHtml(todo.category)}</span>
+                  ${todo.due ? `<span class="todo-due">📅 ${formatDueDate(todo.due)}</span>` : ""}
+                </div>
               </div>
             </div>
-          </div>
-          <button type="button" class="todo-delete" title="Borrar tarea" aria-label="Borrar tarea">×</button>
-        `;
+            <button type="button" class="todo-delete" title="Borrar tarea" aria-label="Borrar tarea">×</button>
+          `;
 
-        li.querySelector(".todo-checkbox").addEventListener("change", () => {
-          todo.done = !todo.done;
-          saveTodos();
-          renderTodos();
+          li.querySelector(".todo-checkbox").addEventListener("change", () => {
+            todo.done = !todo.done;
+            saveTodos();
+            renderTodos();
+          });
+
+          li.querySelector(".todo-delete").addEventListener("click", () => {
+            todos = todos.filter((item) => item.id !== todo.id);
+            saveTodos();
+            renderTodos();
+          });
+
+          todoListEl.appendChild(li);
         });
+      }
 
-        li.querySelector(".todo-delete").addEventListener("click", () => {
-          todos = todos.filter((item) => item.id !== todo.id);
-          saveTodos();
-          renderTodos();
-        });
-
-        todoListEl.appendChild(li);
-      });
+      renderMiniCalendar();
+      if (selectedCalDateKey) renderCalendarEventsList();
     }
 
     todoFormEl.addEventListener("submit", (e) => {
@@ -1973,6 +2379,7 @@
     });
 
     renderTodos();
+    fetchGoogleCalendarEvents();
 
     /* =========================================================================
        6. CIERRE EDITORIAL — CITA / CONSEJO DE ESTUDIO DIARIO
